@@ -595,7 +595,6 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in g2">
     <div>
       <h1>Hvala!</h1>
-      <p style="font-size:1.3em">Pitanja, iskustva, ideje?</p>
       <p class="who"><b>Zlatko Damijanić, mag. inf. et math.</b>nastavnik mentor stručno-teorijske nastave iz područja programiranja</p>
     </div>
     <div class="logo"><div class="thumbs"><img class="thumb" src="img/pikachu.jpg" alt="Pikachu"><img class="thumb" src="img/charizard.jpg" alt="Charizard"></div></div>
@@ -661,7 +660,7 @@ $('cpP').querySelectorAll('button').forEach(b=>b.onclick=()=>{pk=b.dataset.p;$('
 calc();
 
 /* QR */
-const DEF='https://zdamijan.github.io/pokemon-go/kviz/';
+const DEF='https://zdamijan.github.io/pokemon-go/web/kviz/';
 let url=DEF;try{url=localStorage.getItem('pgo-qr-gh')||DEF}catch(e){}
 function qr(){
   $('qlink').textContent=url;$('qlink').href=url;$('qurl').value=url;$('qr').innerHTML='';
