@@ -21,6 +21,8 @@ header{background:var(--red);color:#fff;position:relative;overflow:hidden}
 .hd{max-width:980px;margin:auto;padding:28px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
 .hd p{margin:0 0 20px;max-width:56ch;opacity:.95}
+.plink{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--yel);color:#1d2633;font-weight:700;text-decoration:none}
+.plink:hover{filter:brightness(1.05)}.plink:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ball{width:clamp(90px,20vw,150px);aspect-ratio:1}
 nav{max-width:980px;margin:auto;padding:0 16px;display:flex;gap:6px;overflow-x:auto}
 nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px}
@@ -79,6 +81,7 @@ input[type=number]{font:inherit;font-size:18px;width:9em;padding:10px 12px;borde
     <div>
       <h1>Uhvati ih sve: provjeri znanje</h1>
       <p>Kviz razumijevanja i tri igrice o principima igre PokemonGO i četiri stupa objektno orijentiranog programiranja.</p>
+      <p><a class="plink" href="https://zdamijan.github.io/pokemon-go/web/prezentacija/">Pogledaj prezentaciju →</a></p>
     </div>
     <div class="ball" style="display:flex;gap:10px;width:auto;aspect-ratio:auto"><img src="img/pikachu.jpg" alt="Pikachu" style="width:clamp(64px,12vw,110px);border-radius:16px;border:3px solid #fff"><img src="img/charizard.jpg" alt="Charizard" style="width:clamp(64px,12vw,110px);border-radius:16px;border:3px solid #fff"></div>
   </div>
@@ -163,13 +166,14 @@ const Q=[
  ['Gdje učenici provjeravaju efektivnu štetu?',['pvpoke.com/battle – prelaskom miša preko vremenske crte','U Wikipediji','U Pokedexu u igri','Nigdje, vjeruju programu'],'Stvarni podaci omogućuju samoprovjeru rješenja.']
 ];
 let qi=0,qs=0,qord=[];
-$('qt').textContent=Q.length;
-function qstart(){qi=0;qs=0;qord=shuffle(Q.map((_,i)=>i));qshow()}
+const QN=Math.min(10,Q.length);
+$('qt').textContent=QN;
+function qstart(){qi=0;qs=0;qord=shuffle(Q.map((_,i)=>i)).slice(0,QN);qshow()}
 function qshow(){
-  $('qn').textContent=Math.min(qi+1,Q.length);$('qs').textContent=qs;$('qb').style.width=(qi/Q.length*100)+'%';
-  if(qi>=Q.length){
-    const p=Math.round(qs/Q.length*100);
-    $('qbox').innerHTML=`<div class="q done"><div class="big">${qs} / ${Q.length}</div><p>${p>=85?'Majstor trenera! Spremni ste za Kiosk.':p>=60?'Dobro! Pogledajte još formule i tipove.':'Vrijeme za ponavljanje – krenite od slajdova o formulama.'}</p><button class="go" id="qr">Igraj ponovno</button></div>`;
+  $('qn').textContent=Math.min(qi+1,QN);$('qs').textContent=qs;$('qb').style.width=(qi/QN*100)+'%';
+  if(qi>=QN){
+    const p=Math.round(qs/QN*100);
+    $('qbox').innerHTML=`<div class="q done"><div class="big">${qs} / ${QN}</div><p>${p>=85?'Majstor trenera! Spremni ste za Kiosk.':p>=60?'Dobro! Pogledajte još formule i tipove.':'Vrijeme za ponavljanje – krenite od slajdova o formulama.'}</p><button class="go" id="qr">Igraj ponovno</button></div>`;
     $('qr').onclick=qstart;return;
   }
   const [t,o,ex]=Q[qord[qi]];
@@ -179,7 +183,7 @@ function qshow(){
     const ok=opts[b.dataset.i].c;if(ok)qs++;
     $('qbox').querySelectorAll('.opts button').forEach((x,i)=>{x.disabled=true;if(opts[i].c)x.classList.add('ok')});
     if(!ok)b.classList.add('bad');
-    $('qf').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Točno!':'Netočno.'}</b> ${esc(ex)}</div><div class="row"><button class="go" id="qnx">${qi+1<Q.length?'Sljedeće pitanje':'Rezultat'}</button></div>`;
+    $('qf').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Točno!':'Netočno.'}</b> ${esc(ex)}</div><div class="row"><button class="go" id="qnx">${qi+1<QN?'Sljedeće pitanje':'Rezultat'}</button></div>`;
     $('qs').textContent=qs;$('qnx').onclick=()=>{qi++;qshow()};$('qnx').focus();
   });
 }
@@ -281,14 +285,15 @@ const C=[
  ['Pokazivač FastMove* fastMove pokazuje jednom na QuickAttack, drugi put na FireSpin.',3]
 ];
 let pset=[],ps=0,pdone=0;
-$('pt').textContent=C.length;
-function pstart(){ps=0;pdone=0;pset=shuffle(C);$('ps').textContent=0;$('pb').style.width='0';
+const PN=Math.min(10,C.length);
+$('pt').textContent=PN;
+function pstart(){ps=0;pdone=0;pset=shuffle(C).slice(0,PN);$('ps').textContent=0;$('pb').style.width='0';
   $('pbox').innerHTML=pset.map(([t],i)=>`<div class="cd"><p>${esc(t)}</p><div class="pil" data-c="${i}">${PIL.map((n,j)=>`<button data-j="${j}">${n}</button>`).join('')}</div></div>`).join('');
   $('pbox').querySelectorAll('.pil').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const right=pset[g.dataset.c][1],ok=+b.dataset.j===right;
     g.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.j===right)x.classList.add('ok')});
     if(!ok)b.classList.add('bad');if(ok)ps++;pdone++;
-    $('ps').textContent=ps;$('pb').style.width=(pdone/C.length*100)+'%';
+    $('ps').textContent=ps;$('pb').style.width=(pdone/PN*100)+'%';
   }));
 }
 $('preset').onclick=pstart;pstart();
