@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PokemonGO i OOP – kviz i igrice</title>
-<meta name="claude:search" content="Mobilna stranica s kvizom razumijevanja i tri kratke igrice o principima igre PokemonGO i objektno orijentiranom programiranju u C++. Korisnik odgovara na pitanja, pogađa koeficijente efektivnosti tipova, računa štetu brzog napada i razvrstava primjere u četiri stupa OOP-a. Crveno-bijeli izgled s motivom poké-lopte, za nastavnike i učenike informatike.">
+<meta name="claude:search" content="Mobilna stranica s kvizom razumijevanja i četiri kratke igrice o principima igre PokemonGO i objektno orijentiranom programiranju u C++. Korisnik odgovara na pitanja, pogađa koeficijente efektivnosti tipova, računa štetu brzog napada, bira protivnika koji pobjeđuje zadanog pokemona i razvrstava primjere u četiri stupa OOP-a. Crveno-bijeli izgled s motivom poké-lopte, za nastavnike i učenike informatike.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -69,6 +69,13 @@ input[type=number]{font:inherit;font-size:18px;width:9em;padding:10px 12px;borde
 .pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pil button{text-align:center;font-size:14px;padding:8px 4px}
 @media(max-width:520px){.pil{grid-template-columns:repeat(2,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.vs .arr{transform:rotate(90deg)}}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.pick button.pk{text-align:start;padding:14px;border-radius:14px;cursor:pointer}
+.pick button.pk:disabled{opacity:1}
+.pick .res{margin-top:10px;font-size:15px}
+.pick h4 img,.defn h4 img{width:72px;height:72px;object-fit:contain;background:#fff}
+.defn{border-color:var(--blue);margin-bottom:14px}
+.vsl{text-align:center;color:var(--mute);font-weight:700;margin:0 0 10px}
 .note{font-size:14px;color:var(--mute);margin-top:18px}
 .done{text-align:center;padding:30px 16px}
 .done .big{font-size:56px;font-weight:800;color:var(--blue);line-height:1}
@@ -80,7 +87,7 @@ input[type=number]{font:inherit;font-size:18px;width:9em;padding:10px 12px;borde
   <div class="hd">
     <div>
       <h1>Uhvati ih sve: provjeri znanje</h1>
-      <p>Kviz razumijevanja i tri igrice o principima igre PokemonGO i četiri stupa objektno orijentiranog programiranja.</p>
+      <p>Kviz razumijevanja i četiri igrice o principima igre PokemonGO i četiri stupa objektno orijentiranog programiranja.</p>
       <p><a class="plink" href="https://zdamijan.github.io/pokemon-go/web/prezentacija/">Pogledaj prezentaciju →</a></p>
     </div>
     <div class="ball" style="display:flex;gap:10px;width:auto;aspect-ratio:auto"><img src="img/pikachu.jpg" alt="Pikachu" style="width:clamp(64px,12vw,110px);border-radius:16px;border:3px solid #fff"><img src="img/charizard.jpg" alt="Charizard" style="width:clamp(64px,12vw,110px);border-radius:16px;border:3px solid #fff"></div>
@@ -89,7 +96,8 @@ input[type=number]{font:inherit;font-size:18px;width:9em;padding:10px 12px;borde
     <a href="#kviz">Kviz</a>
     <a href="#tipovi">Efektivnost tipova</a>
     <a href="#steta">Izračunaj štetu</a>
-    <a href="#stupovi">Četiri stupa</a>
+    <a href="#dvoboj">Tko pobjeđuje?</a>
+    <a href="#stupovi">Četiri stupa OOP-a</a>
   </nav>
 </header>
 
@@ -116,7 +124,17 @@ input[type=number]{font:inherit;font-size:18px;width:9em;padding:10px 12px;borde
     <div class="stat"><span>Riješeno <b id="ds">0</b></span><span>Pokušaja <b id="dt">0</b></span></div>
     <div class="formula mono" style="margin:12px 0 16px">attack = (base_attack + iv_attack) × CPM<br>defense = (base_defense + iv_defense) × CPM<br>moveDamage = ⌊0.65 × damage × attack₁ / defense₂ × STAB × EFF⌋ + 1</div>
     <div id="dbox"></div>
-    <p class="note">Vrijednosti napada su iz primjera na satu; aktualne provjerite na pvpoke.com/moves.</p>
+    <p class="note">Bazne statistike i damage napada odgovaraju podacima na pvpoke.com (PvP). Rješenje se otvara nakon 3 netočna pokušaja.</p>
+  </section>
+
+  <section id="dvoboj">
+    <h2>Tko pobjeđuje?</h2>
+    <p class="lead">Zadan je pokemon branitelj. Koji od dva protivnika brzim napadom nanosi veću štetu i zato pobjeđuje? Razmislite o tipovima, STAB-u, efektivnosti te o attacku napadača i defenseu branitelja.</p>
+    <div class="stat"><span>Zadatak <b id="vn">1</b> / <span id="vt"></span></span><span>Točno <b id="vs">0</b></span></div>
+    <div class="bar"><i id="vb" style="width:0"></i></div>
+    <div class="formula mono" style="margin:0 0 16px">moveDamage = ⌊0.65 × damage × attack₁ / defense₂ × STAB × EFF⌋ + 1</div>
+    <div id="vbox"></div>
+    <p class="note">Tipovi, bazne statistike i brzi napadi stvarni su podaci s pvpoke.com (PvP); level i IV zadani su za vježbu. Nakon odgovora svaku borbu možete otvoriti na pvpoke.com.</p>
   </section>
 
   <section id="stupovi">
@@ -136,7 +154,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- routing ---------- */
-const views=['kviz','tipovi','steta','stupovi'];
+const views=['kviz','tipovi','steta','dvoboj','stupovi'];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'kviz';
   views.forEach(n=>$(n).classList.toggle('on',n===v));
@@ -226,8 +244,8 @@ tstart();
 /* ---------- damage ---------- */
 const CPM={20:0.5974,25:0.667934,30:0.7317,35:0.76156384,40:0.7903};
 const P={
- Pikachu:{types:['Electric'],b:[112,96,111],moves:[['Quick Attack','Normal',5],['Thunder Shock','Electric',3]]},
- Charizard:{types:['Fire','Flying'],b:[223,173,186],moves:[['Fire Spin','Fire',11],['Wing Attack','Flying',5]]}
+ Pikachu:{types:['Electric'],b:[112,96,111],pv:'pikachu',fi:{'Quick Attack':1,'Thunder Shock':2},moves:[['Quick Attack','Normal',5],['Thunder Shock','Electric',4]]},
+ Charizard:{types:['Fire','Flying'],b:[223,173,186],pv:'charizard',fi:{'Fire Spin':3,'Wing Attack':4},moves:[['Fire Spin','Fire',11],['Wing Attack','Flying',5]]}
 };
 const EFF={'Normal>Electric':1,'Normal>Fire':1,'Normal>Flying':1,'Electric>Fire':1,'Electric>Flying':1.6,'Fire>Electric':1,'Flying>Electric':0.625};
 let dsv=0,dtr=0,cur=null;
@@ -246,11 +264,13 @@ function dnew(){
   const card=(p,role)=>`<div class="pk"><h4><img src="img/${p.n.toLowerCase()}.jpg" alt="">${role}: ${p.n}</h4><dl><dt>Tip</dt><dd>${p.types.map(chip).join(' ')}</dd><dt>Bazne (A/D/S)</dt><dd>${p.b.join(' / ')}</dd><dt>IV (A/D/S)</dt><dd>${p.iv.join(' / ')}</dd><dt>Level</dt><dd>${p.lv} (CPM ${String(CPM[p.lv]).replace('.',',')})</dd>${role==='Napadač'?`<dt>Brzi napad</dt><dd>${mv[0]} · ${chip(mv[1])} · damage ${mv[2]}</dd>`:''}</dl></div>`;
   $('dbox').innerHTML=`<div class="q"><div class="duo">${card(A,'Napadač')}${card(D,'Branitelj')}</div>
   <label for="dans"><b>Šteta (cijeli broj):</b></label>
-  <div class="row" style="margin-top:6px"><input type="number" id="dans" inputmode="numeric" min="1"><button class="go" id="dchk">Provjeri</button><button id="dhint">Pomoć</button><button id="dsol">Rješenje</button><button id="dnext">Novi zadatak</button></div><div id="df"></div></div>`;
+  <div class="row" style="margin-top:6px"><input type="number" id="dans" inputmode="numeric" min="1"><button class="go" id="dchk">Provjeri</button><button id="dhint">Pomoć</button><button id="dsol" hidden>Rješenje</button><button id="dnext">Novi zadatak</button></div><div id="df"></div></div>`;
   $('dchk').onclick=dcheck;$('dans').onkeydown=e=>{if(e.key==='Enter')dcheck()};
   $('dhint').onclick=()=>{$('df').innerHTML=`<div class="fb">Je li tip napada <b>${mv[1]}</b> jednak tipu napadača (${A.types.join('/')})? Tada je STAB = 1,2. Za EFF pogledajte tip ${mv[1]} protiv ${D.types.join(' i ')}.</div>`};
   $('dsol').onclick=()=>dsolve(false);$('dnext').onclick=dnew;
 }
+const pvlink=c=>{const s=p=>`${p.pv}-${p.lv}-${p.iv.join('-')}-4-4-1-0`,fd=p=>Object.values(p.fi)[0];
+  return `https://pvpoke.com/battle/10000/${s(c.A)}/${s(c.D)}/00/${c.A.fi[c.mv[0]]}-0-0/${fd(c.D)}-0-0/`};
 function dsolve(ok){
   const c=cur;
   $('df').innerHTML=`<div class="fb ${ok?'ok':''}">${ok?'<b>Točno!</b> ':''}<ol class="steps">
@@ -258,22 +278,78 @@ function dsolve(ok){
   <li>defense₂ = (${c.D.b[1]} + ${c.D.iv[1]}) × ${fmt(CPM[c.D.lv])} = <b>${f3(c.def)}</b></li>
   <li>STAB = <b>${fmt(c.stab)}</b> (${c.mv[1]} ${c.stab>1?'je':'nije'} tip napadača ${c.A.types.join('/')})</li>
   <li>EFF = <b>${fmt(c.eff)}</b> (${c.mv[1]} → ${c.D.types.join('/')})</li>
-  <li>⌊0,65 × ${c.mv[2]} × ${f3(c.atk)} / ${f3(c.def)} × ${fmt(c.stab)} × ${fmt(c.eff)}⌋ + 1 = ⌊${f3(c.raw)}⌋ + 1 = <b>${c.ans}</b></li></ol></div>`;
+  <li>⌊0,65 × ${c.mv[2]} × ${f3(c.atk)} / ${f3(c.def)} × ${fmt(c.stab)} × ${fmt(c.eff)}⌋ + 1 = ⌊${f3(c.raw)}⌋ + 1 = <b>${c.ans}</b></li></ol>
+  <p style="margin:10px 0 0"><a href="${pvlink(c)}" target="_blank" rel="noopener">Provjerite na pvpoke.com →</a><br><small>Borba s istim levelima, IV-ovima i napadom. Mišem prijeđite preko napada ${c.mv[0]} (${c.A.n}) na vremenskoj crti – prikazuje se šteta.</small></p></div>`;
 }
 function dcheck(){
   const v=parseInt($('dans').value,10);if(isNaN(v))return;
   dtr++;cur.tries++;$('dt').textContent=dtr;
   if(v===cur.ans){dsv++;$('ds').textContent=dsv;dsolve(true)}
-  else $('df').innerHTML=`<div class="fb bad"><b>Nije točno.</b> ${v<cur.ans?'Premalo':'Previše'} – provjerite STAB, EFF i ne zaboravite +1 nakon zaokruživanja naniže.</div>`;
+  else{
+    const left=3-cur.tries;if(left<=0)$('dsol').hidden=false;
+    $('df').innerHTML=`<div class="fb bad"><b>Nije točno.</b> ${v<cur.ans?'Premalo':'Previše'} – provjerite STAB, EFF i ne zaboravite +1 nakon zaokruživanja naniže.${left>0?` Rješenje postaje dostupno nakon još ${left} pokušaja.`:' Sada možete otvoriti <b>Rješenje</b>.'}</div>`;
+  }
 }
 dnew();
+
+/* ---------- who wins ---------- */
+// stvarni podaci s pvpoke.com (bazne statistike, tipovi, brzi napadi u PvP-u); level i IV zadani su za vježbu
+const L30=0.7317,L20=0.5974;
+const V=[
+ {d:{n:'Charizard',pv:'charizard',t:['Fire','Flying'],b:173,iv:15,lv:30,cpm:L30},o:[
+   {n:'Golem',pv:'golem',t:['Rock','Ground'],b:211,iv:15,lv:30,cpm:L30,mv:['Rock Throw','Rock',8],fi:2,eff:[1.6,1.6]},
+   {n:'Gyarados',pv:'gyarados',t:['Water','Flying'],b:237,iv:15,lv:30,cpm:L30,mv:['Waterfall','Water',11],fi:3,eff:[1.6,1]}],
+  k:'Dvostruki tip: koeficijenti za oba tipa branitelja se množe. Rock je super efektivan i protiv Fire i protiv Flying → 1,6 × 1,6 = 2,56, a Water samo protiv Fire → 1,6. Gyarados ima veći attack i jači napad (11 prema 8), ali Golem ipak nanosi više štete.'},
+ {d:{n:'Snorlax',pv:'snorlax',t:['Normal'],b:169,iv:15,lv:30,cpm:L30},o:[
+   {n:'Exeggutor',pv:'exeggutor',t:['Grass','Psychic'],b:233,iv:15,lv:30,cpm:L30,mv:['Zen Headbutt','Psychic',8],fi:3,eff:[1]},
+   {n:'Gengar',pv:'gengar',t:['Ghost','Poison'],b:261,iv:15,lv:30,cpm:L30,mv:['Sucker Punch','Dark',8],fi:3,eff:[1]}],
+  k:'STAB: Exeggutor (Grass/Psychic) koristi Psychic napad i dobiva × 1,2. Gengar ima veći attack, ali Dark nije njegov tip pa nema bonusa – 1,2 nadjačava omjer attacka 276 / 248 ≈ 1,11.'},
+ {d:{n:'Blastoise',pv:'blastoise',t:['Water'],b:207,iv:15,lv:30,cpm:L30},o:[
+   {n:'Pidgeot',pv:'pidgeot',t:['Normal','Flying'],b:166,iv:15,lv:30,cpm:L30,mv:['Air Slash','Flying',9],fi:0,eff:[1]},
+   {n:'Rhydon',pv:'rhydon',t:['Ground','Rock'],b:222,iv:15,lv:30,cpm:L30,mv:['Rock Smash','Fighting',9],fi:1,eff:[1]}],
+  k:'Attack / defense: oba napada imaju damage 9 i neutralna su protiv Water. Pidgeot ima STAB (× 1,2), Rhydon nema, ali omjer attacka 237 / 181 ≈ 1,31 veći je od 1,2.'},
+ {d:{n:'Gengar',pv:'gengar',t:['Ghost','Poison'],b:149,iv:15,lv:30,cpm:L30},o:[
+   {n:'Machamp',pv:'machamp',t:['Fighting'],b:234,iv:15,lv:30,cpm:L30,mv:['Counter','Fighting',8],fi:1,eff:[0.391,0.625]},
+   {n:'Jolteon',pv:'jolteon',t:['Electric'],b:232,iv:15,lv:30,cpm:L30,mv:['Thunder Shock','Electric',4],fi:0,eff:[1,1]}],
+  k:'Efektivnost: Fighting protiv Ghost je 0,391 („imunost” u PokemonGO-u nije 0), a protiv Poison 0,625 → 0,391 × 0,625 ≈ 0,244. Counter ima dvostruko veći damage, ali Jolteonov neutralni Thunder Shock pobjeđuje.'},
+ {d:{n:'Venusaur',pv:'venusaur',t:['Grass','Poison'],b:189,iv:15,lv:30,cpm:L30},o:[
+   {n:'Charizard',pv:'charizard',t:['Fire','Flying'],b:223,iv:15,lv:20,cpm:L20,mv:['Fire Spin','Fire',11],fi:3,eff:[1.6,1]},
+   {n:'Charizard',pv:'charizard',t:['Fire','Flying'],b:223,iv:0,lv:30,cpm:L30,mv:['Fire Spin','Fire',11],fi:3,eff:[1.6,1]}],
+  k:'Attack = (base_attack + iv_attack) × CPM. IV dodaje najviše 15 bodova, a CPM ovisi o levelu: (223 + 15) × 0,5974 ≈ 142,2 < 223 × 0,7317 ≈ 163,2. Level je važniji od savršenog IV-a.'}
+];
+const VN=V.length;let vi=0,vsc=0,vord=[];
+$('vt').textContent=VN;
+const vdef=d=>(d.b+d.iv)*d.cpm;
+const vcalc=(o,d)=>{const atk=(o.b+o.iv)*o.cpm,def=vdef(d),stab=o.t.includes(o.mv[1])?1.2:1,eff=o.eff.reduce((a,b)=>a*b,1),raw=0.65*o.mv[2]*atk/def*stab*eff;return{atk,def,stab,eff,raw,dmg:Math.floor(raw)+1}};
+const vlink=(o,d)=>`https://pvpoke.com/battle/10000/${o.pv}-${o.lv}-${o.iv}-15-15-4-4-1-0/${d.pv}-${d.lv}-${d.iv}-${d.iv}-${d.iv}-4-4-1-0/00/${o.fi}-0-0/0-0-0/`;
+const VIMG={Pikachu:'pikachu.jpg',Charizard:'charizard.jpg'};
+const vimg=n=>`<img src="img/${VIMG[n]||n.toLowerCase()+'.png'}" alt="">`;
+function vstart(){vi=0;vsc=0;vord=shuffle(V.map((_,i)=>i));vshow()}
+function vshow(){
+  $('vn').textContent=Math.min(vi+1,VN);$('vs').textContent=vsc;$('vb').style.width=(vi/VN*100)+'%';
+  if(vi>=VN){$('vbox').innerHTML=`<div class="q done"><div class="big">${vsc} / ${VN}</div><p>${vsc===VN?'Savršeno – znate što stvarno odlučuje borbu!':vsc>=3?'Dobro! Pogledajte objašnjenja zadataka koje ste promašili.':'Ponovite STAB, efektivnost tipova i formulu za attack.'}</p><button class="go" id="vr">Igraj ponovno</button></div>`;$('vr').onclick=vstart;return}
+  const S=V[vord[vi]],d=S.d,o=shuffle(S.o),c=o.map(x=>vcalc(x,d)),win=c[0].dmg>c[1].dmg?0:1;
+  const lvl=x=>`<dt>Level</dt><dd>${x.lv} (CPM ${fmt(x.cpm)})</dd>`;
+  $('vbox').innerHTML=`<div class="q"><div class="pk defn"><h4>${vimg(d.n)}Branitelj: ${d.n}</h4><dl><dt>Tip</dt><dd>${d.t.map(chip).join(' ')}</dd><dt>base_defense</dt><dd>${d.b}</dd><dt>iv_defense</dt><dd>${d.iv}</dd>${lvl(d)}</dl></div>
+  <p class="vsl">Tko nanosi veću štetu? Odaberite protivnika.</p>
+  <div class="pick">${o.map((x,i)=>`<button class="pk" data-i="${i}"><h4>${vimg(x.n)}${x.n}</h4><dl><dt>Tip</dt><dd>${x.t.map(chip).join(' ')}</dd><dt>base_attack</dt><dd>${x.b}</dd><dt>iv_attack</dt><dd>${x.iv}</dd>${lvl(x)}<dt>Brzi napad</dt><dd>${x.mv[0]} · ${chip(x.mv[1])} · damage ${x.mv[2]}</dd></dl><div class="res" id="vr${i}"></div></button>`).join('')}</div><div id="vf"></div></div>`;
+  $('vbox').querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===win;if(ok)vsc++;
+    const e3=n=>fmt(Math.round(n*1000)/1000);
+    $('vbox').querySelectorAll('.pick button').forEach((x,i)=>{x.disabled=true;if(i===win)x.classList.add('ok');
+      const k=c[i],m=o[i];$('vr'+i).innerHTML=`<span class="mono">attack = (${m.b} + ${m.iv}) × ${fmt(m.cpm)} = ${f3(k.atk)}<br>STAB ${fmt(k.stab)} · EFF ${e3(k.eff)}<br>⌊0,65 × ${m.mv[2]} × ${f3(k.atk)} / ${f3(k.def)} × ${fmt(k.stab)} × ${e3(k.eff)}⌋ + 1 = <b>${k.dmg}</b></span>`});
+    if(!ok)b.classList.add('bad');
+    $('vf').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Točno!':'Netočno.'}</b> ${esc(S.k)}<p style="margin:8px 0 0">defense branitelja = (${d.b} + ${d.iv}) × ${fmt(d.cpm)} = ${f3(vdef(d))}</p><p style="margin:8px 0 0">Provjerite na pvpoke.com: ${o.map(x=>`<a href="${vlink(x,d)}" target="_blank" rel="noopener">${x.n}${o[0].n===o[1].n?' (L'+x.lv+')':''} protiv ${d.n} →</a>`).join(' · ')}<br><small>Mišem prijeđite preko brzog napada na vremenskoj crti – prikazuje se šteta.</small></p></div><div class="row"><button class="go" id="vnx">${vi+1<VN?'Sljedeći zadatak':'Rezultat'}</button></div>`;
+    $('vs').textContent=vsc;$('vnx').onclick=()=>{vi++;vshow()};$('vnx').focus();
+  });
+}
+vstart();
 
 /* ---------- pillars ---------- */
 const PIL=['Apstrakcija','Enkapsulacija','Nasljeđivanje','Polimorfizam'];
 const C=[
  ['Klasa Pokemon sadrži samo podatke bitne za borbu (tip, statistike, level, brzi napad), a ne 3D model ili GPS lokaciju.',0],
  ['Klasa FastMove opisuje bilo koji brzi napad samo s tri podatka: naziv, tip i damage.',0],
- ['Učenici na papiru crtaju UML dijagram prije pisanja koda.',0],
  ['Atributi su protected, a vrijednosti se čitaju preko getAttack(), getDefense(), getStamina().',1],
  ['setLevel() odbija level veći od 51 i ostavlja staru vrijednost.',1],
  ['Izvana se ne može izravno napisati pikachu.iv_attack = 99;',1],
