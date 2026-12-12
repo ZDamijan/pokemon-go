@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uhvati ih sve: PokemonGO – OOP i obrnuta učionica u doba UI-ja</title>
+<meta name="claude:search" content="Web prezentacija za stručno vijeće nastavnika informatike o predmetu Napredno i objektno orijentirano programiranje: kako igra PokemonGO služi kao integrativni primjer za apstrakciju, enkapsulaciju, nasljeđivanje i polimorfizam u C++ i kako je nastava organizirana kao obrnuta učionica s provjerom u Kiosk načinu. Slajdovi se mijenjaju klikom ili strelicama, uključuju snimke zaslona igre i izvora, interaktivni kalkulator CP-a te QR kod za kviz. Smirena plavo-tirkizna paleta sa žutim naglaskom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fc,#13171e);--ink:light-dark(#1d2633,#eef1f6);--mute:light-dark(#5a6576,#a5afbf);
+--field:light-dark(#2d4a73,#1f3352);--acc:light-dark(#227a72,#5cc2b8);--yel:#f2c14e;
+--card:light-dark(#e9eef5,#1d2430);--line:light-dark(#d3dbe6,#323c4c);--code:#1c222d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.5vw,23px)/1.45 Rubik,system-ui,sans-serif;overflow:hidden}
+.deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;scroll-snap-align:start;height:100%;overflow-y:auto;padding:clamp(20px,3.6vw,60px) clamp(16px,5vw,80px) 80px;display:flex;flex-direction:column;justify-content:safe center}
+.in{width:100%;max-width:1240px;margin:0 auto}
+.f{background:var(--field);color:#fff}
+.f .mute{color:#cfdbec}
+h1{font-size:clamp(32px,4.2vw,68px);line-height:1.05;margin:0 0 .4em;font-weight:800}
+h2{font-size:clamp(28px,3.5vw,54px);line-height:1.06;margin:0 0 .5em;font-weight:800}
+h3{font-size:1.08em;margin:0 0 .3em;line-height:1.2}
+p{margin:0 0 .7em;max-width:62ch}
+.mute{color:var(--mute)}
+.k{color:var(--acc);font-weight:700}
+.f .k{color:var(--yel)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:center}
+.g2.w{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+@media(max-width:820px){.g2,.g2.w,.g3,.g4{grid-template-columns:minmax(0,1fr)}.ball{max-width:180px!important}}
+.box{background:var(--card);border-radius:18px;padding:clamp(14px,1.5vw,24px)}
+.f .box{background:rgba(255,255,255,.12)}
+.box p{margin:0}
+.big{font-size:clamp(40px,4.8vw,80px);font-weight:800;line-height:1;color:var(--acc)}
+.f .big{color:var(--yel)}
+ul.l{margin:0;padding:0;list-style:none}
+ul.l li{padding:.32em 0 .32em 1.3em;position:relative}
+ul.l li::before{content:"";position:absolute;left:0;top:.82em;width:.55em;height:.55em;border-radius:50%;background:var(--acc);box-shadow:inset 0 -.27em 0 var(--bg),0 0 0 2px var(--acc)}
+.f ul.l li::before{background:var(--yel);box-shadow:inset 0 -.27em 0 var(--field),0 0 0 2px var(--yel)}
+pre{background:var(--code);color:#e6e9ef;border-radius:16px;padding:clamp(12px,1.3vw,22px);margin:0;font:clamp(11px,.92vw,16px)/1.4 "JetBrains Mono",ui-monospace,monospace;overflow:auto;max-height:calc(100dvh - 150px)}
+pre .c{color:#8a93a8}pre .t{color:#f2c14e}pre .q{color:#9fd8a0}pre .n{color:#7fc8e8}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em;background:var(--card);color:inherit;padding:.05em .35em;border-radius:6px;overflow-wrap:anywhere}
+.f code,.pillar code{background:rgba(255,255,255,.18)}
+img{display:block;max-width:100%;height:auto;border-radius:14px}
+.shot{box-shadow:0 6px 24px rgba(20,30,50,.18);background:#fff}
+.thumbs{display:flex;gap:14px;flex-wrap:wrap}
+.thumb{width:clamp(80px,9vw,140px);border-radius:16px}
+.who{font-size:.95em;line-height:1.4}
+.who b{display:block;font-size:1.15em}
+.tag{display:inline-block;background:var(--yel);color:#1d2633;font-weight:700;padding:.2em .7em;border-radius:99px;font-size:.78em;margin:0 .3em .5em 0}
+.logo{background:#fff;border-radius:24px;padding:clamp(16px,2vw,32px);display:grid;gap:18px;justify-items:center}
+.logo>img{width:min(100%,340px);border-radius:0}
+.pillar{min-height:34dvh;border-radius:18px;padding:clamp(14px,1.5vw,24px);color:#fff;display:flex;flex-direction:column;gap:.45em;line-height:1.4}
+.pillar b{font-size:1.2em}
+.pillar span{font-size:.95em}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flow>div{padding:clamp(14px,1.5vw,24px);background:#fff;color:#1d2633;border-radius:6px}
+.flow>div:first-child{border-radius:18px 6px 6px 18px}.flow>div:last-child{border-radius:6px 18px 18px 6px}
+.flow>div:nth-child(3){background:#fbeac0}
+.flow small{display:block;color:#5a6576;font-weight:500;margin-bottom:.3em}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.flow>div,.flow>div:first-child,.flow>div:last-child{border-radius:14px}}
+.uml{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px)}
+.cls{border:3px solid var(--ink);border-radius:10px;background:var(--bg);font:clamp(11px,.95vw,16px)/1.45 "JetBrains Mono",monospace;overflow:hidden}
+.cls b{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.35em;background:var(--yel);color:#1d2633;border-bottom:3px solid var(--ink)}
+.cls b img{width:2.2em;height:2.2em;border-radius:6px}
+.cls div{padding:.4em .7em;border-bottom:2px solid var(--line)}
+.cls div:last-child{border:0}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;position:relative}
+.kids::before{content:"△";position:absolute;top:-32px;left:50%;transform:translateX(-50%);font-size:24px;line-height:1}
+.kids .cls b{background:var(--card);color:var(--ink)}
+.ia{background:var(--card);border-radius:18px;padding:clamp(14px,1.5vw,24px);cursor:auto}
+.ia label{display:grid;grid-template-columns:8em minmax(0,1fr) 2.4em;gap:.6em;align-items:center;margin:.3em 0;font-size:.9em}
+.ia input[type=url]{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.ia input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.6em}
+.seg button{font:inherit;font-size:.9em;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 14px 6px 6px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.seg button img{width:36px;height:36px;border-radius:8px}
+.seg button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.out div{background:var(--bg);border-radius:14px;padding:.55em .8em}
+.out small{display:block;color:var(--mute);font-size:.75em}
+.out b{font-size:1.25em}
+.out .hl b{color:var(--acc);font-size:1.75em}
+.qr{background:#fff;padding:18px;border-radius:20px;width:min(100%,340px);aspect-ratio:1;display:grid;place-items:center;margin:auto}
+.qr img,.qr canvas{width:100%!important;height:auto!important;border-radius:0}
+.link{color:inherit;font-weight:700;overflow-wrap:anywhere}
+.cap{font-size:.72em;color:var(--mute);margin-top:.4em}
+.f .cap{color:#cfdbec}
+.ctl{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px clamp(12px,3vw,40px);pointer-events:none}
+.ctl>*{pointer-events:auto}
+.ctl button{font:inherit;font-size:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:.75}
+.ctl button:hover{opacity:1}
+.prog{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--mute) 30%,transparent);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.num{font-size:14px;font-weight:500;color:var(--mute);background:var(--bg);padding:2px 10px;border-radius:99px;min-width:4.5em;text-align:center}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.foot{font-size:.75em;color:var(--mute);margin-top:1em}
+.f .foot{color:#cfdbec}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 naslov -->
+<section class="s f">
+  <div class="in g2">
+    <div>
+      <span class="tag">Županijsko stručno vijeće · Velika Gorica · srijeda, 18:00</span>
+      <h1>Uhvati ih sve: PokemonGO – OOP i obrnuta učionica u doba UI-ja</h1>
+      <p class="who"><b>Zlatko Damijanić, mag. inf. et math.</b>nastavnik mentor stručno-teorijske nastave iz područja programiranja</p>
+      <p class="foot">Stručno vijeće nastavnika informatike srednjih škola Zagrebačke županije · klik ili → za dalje</p>
+    </div>
+    <div class="logo">
+      <img src="img/logo.jpg" alt="Logotip igre Pokémon GO">
+      <div class="thumbs"><img class="thumb" src="img/pikachu.jpg" alt="Pikachu"><img class="thumb" src="img/charizard.jpg" alt="Charizard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 predmet -->
+<section class="s">
+  <div class="in">
+    <h2>Napredno i objektno orijentirano programiranje</h2>
+    <div class="g2" style="align-items:start">
+      <div>
+        <p><span class="tag">3. razred</span><span class="tag">Tehničar za računalstvo</span><span class="tag">C++</span></p>
+        <p>Učenici prelaze s proceduralnog razmišljanja na <span class="k">modeliranje svijeta objektima</span>: klase, objekti, konstruktori, pokazivači i dinamička alokacija.</p>
+        <p class="mute">Najteži korak nije sintaksa, nego pitanje <i>zašto</i> – zašto klasa, zašto skrivati atribute, zašto bazna klasa?</p>
+      </div>
+      <div class="box">
+        <h3>Cilj jedne teme</h3>
+        <ul class="l">
+          <li>razumjeti 4 stupa OOP-a na jednom primjeru</li>
+          <li>samostalno izraditi model (UML) prije koda</li>
+          <li>napisati i provjeriti program bez gotovih rješenja</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 zasto -->
+<section class="s">
+  <div class="in">
+    <h2>Zašto jedan integrativni, zanimljiv primjer?</h2>
+    <div class="g2" style="align-items:start">
+      <div class="box">
+        <h3 class="mute">Uobičajeno</h3>
+        <p><code>Shape</code>, <code>Animal</code>, <code>Employee</code> – svaki stup na drugom, izmišljenom primjeru. Koncepti ostaju odvojeni, a rezultat nitko ne može provjeriti.</p>
+      </div>
+      <div class="box" style="background:color-mix(in srgb,var(--yel) 26%,var(--card))">
+        <h3>PokemonGO</h3>
+        <ul class="l">
+          <li>igra koju učenici poznaju i vole</li>
+          <li><span class="k">sva četiri stupa</span> u jednom programu</li>
+          <li>stvarni podaci s weba, stvarne formule</li>
+          <li>rezultat se <span class="k">provjerava</span> na pvpoke.com</li>
+          <li>svatko bira svoje pokemone → nema prepisivanja</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 igra -->
+<section class="s">
+  <div class="in g2 w">
+    <img class="shot" src="img/lige.jpg" alt="Lige u PvP borbama: Great League do 1500 CP, Ultra League do 2500 CP, Master League bez ograničenja" style="max-height:62dvh;width:auto;margin:auto">
+    <div>
+      <h2>PokemonGO u 30 sekundi</h2>
+      <ul class="l">
+        <li>2016., Niantic, San Francisco</li>
+        <li>mobilna igra s <span class="k">proširenom stvarnošću</span>, temeljena na GPS lokaciji (Android i iOS)</li>
+        <li>freemium model</li>
+        <li>borbe: Gym, Raid i <span class="k">PvP</span> (igrač protiv igrača)</li>
+        <li>PvP lige ograničene CP-om: 1500, 2500 i bez ograničenja</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 stupovi -->
+<section class="s">
+  <div class="in">
+    <h2>Četiri stupa – jedan Pokedex</h2>
+    <div class="g4">
+      <div class="pillar" style="background:#35598a"><b>Apstrakcija</b><span>Klasa <code>Pokemon</code> pamti samo ono što treba za borbu: tipove, statistike, level i brzi napad.</span></div>
+      <div class="pillar" style="background:#227a72"><b>Enkapsulacija</b><span>Atributi su <code>protected</code>, a level se mijenja samo kroz <code>setLevel()</code> s provjerom.</span></div>
+      <div class="pillar" style="background:#8a6a1f"><b>Nasljeđivanje</b><span><code>Pikachu</code> nasljeđuje <code>Pokemon</code>, <code>FireSpin</code> nasljeđuje <code>FastMove</code>.</span></div>
+      <div class="pillar" style="background:#7a4a6e"><b>Polimorfizam</b><span>Polje <code>pokedex</code> pokazivača na baznu klasu čuva različite vrste pokemona.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 apstrakcija -->
+<section class="s">
+  <div class="in">
+    <h2>Apstrakcija: što ulazi u klasu?</h2>
+    <div class="g3" style="align-items:start">
+      <div class="box">
+        <h3>U klasi <code>Pokemon</code></h3>
+        <ul class="l">
+          <li><code>name</code>, <code>type1</code>, <code>type2</code></li>
+          <li><code>base_attack</code>, <code>base_defense</code>, <code>base_stamina</code></li>
+          <li><code>iv_attack</code>, <code>iv_defense</code>, <code>iv_stamina</code></li>
+          <li><code>float level</code></li>
+          <li><code>FastMove* fastMove</code></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 class="mute">Izvan modela</h3>
+        <ul class="l mute">
+          <li>3D model, animacije, zvuk</li>
+          <li>GPS lokacija gdje je uhvaćen</li>
+          <li>nadimak, težina, datum hvatanja</li>
+        </ul>
+      </div>
+      <div>
+        <div class="thumbs" style="margin-bottom:.8em"><img class="thumb" src="img/pikachu.jpg" alt="Pikachu"><img class="thumb" src="img/charizard.jpg" alt="Charizard"></div>
+        <p>Pikachu: <b>Electric</b>, 112 / 96 / 111<br>Charizard: <b>Fire / Flying</b>, 223 / 173 / 186</p>
+        <p class="mute">Učenici sami odlučuju što je bitno – to je <span class="k">modeliranje</span>, ne prepisivanje.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 enkapsulacija -->
+<section class="s">
+  <div class="in g2 w">
+    <div>
+      <h2>Enkapsulacija: objekt čuva sebe</h2>
+      <ul class="l">
+        <li>atributi <code>protected</code> – izvana nedostupni</li>
+        <li><code>setLevel()</code> odbija nemoguće vrijednosti</li>
+        <li>attack, CP i HP se <span class="k">računaju</span>, ne spremaju</li>
+      </ul>
+    </div>
+<pre><span class="t">class</span> Pokemon
+{
+    <span class="t">protected</span>:
+        string name;
+        types type1, type2;
+        <span class="t">int</span> base_attack, base_defense, base_stamina;
+        <span class="t">int</span> iv_attack, iv_defense, iv_stamina;
+        <span class="t">float</span> level;
+        FastMove* fastMove;
+    <span class="t">public</span>:
+        <span class="t">void</span> setLevel(<span class="t">float</span> level)
+        {
+            <span class="t">if</span>(level &gt;= <span class="n">1</span> &amp;&amp; level &lt;= <span class="n">51</span>)
+                <span class="t">this</span> -&gt; level = level;
+        }
+        <span class="t">double</span> getAttack()
+        {
+            <span class="t">return</span> (base_attack + iv_attack)
+                * CP_scalar[<span class="t">int</span>((level - <span class="n">1</span>) * <span class="n">2</span>)];
+        }
+        <span class="t">int</span> getCP()
+        {
+            <span class="t">return</span> max((<span class="t">int</span>)floor(getAttack()
+                * sqrt(getDefense() * getStamina()) / <span class="n">10</span>), <span class="n">10</span>);
+        }
+        <span class="t">int</span> getHP()
+        {
+            <span class="t">return</span> floor(getStamina());
+        }
+        <span class="c">// getDefense(), getStamina(), moveDamage() ...</span>
+};</pre>
+  </div>
+</section>
+
+<!-- 8 nasljedivanje UML -->
+<section class="s">
+  <div class="in">
+    <h2>Nasljeđivanje: dvije hijerarhije</h2>
+    <div class="uml">
+      <div>
+        <div class="cls"><b>Pokemon</b><div># name, type1, type2<br># base_*, iv_*, level<br># fastMove : FastMove*</div><div>+ getAttack(), getDefense()<br>+ getStamina(), getCP(), getHP()<br>+ moveDamage(Pokemon&amp;)</div></div>
+        <div class="kids"><div class="cls"><b><img src="img/pikachu.jpg" alt="">Pikachu</b><div>+ Pikachu()</div></div><div class="cls"><b><img src="img/charizard.jpg" alt="">Charizard</b><div>+ Charizard()</div></div></div>
+      </div>
+      <div>
+        <div class="cls"><b>FastMove</b><div>+ name : string<br>+ move_type : types<br>+ damage : int</div></div>
+        <div class="kids"><div class="cls"><b>QuickAttack</b><div>+ QuickAttack()</div></div><div class="cls"><b>FireSpin</b><div>+ FireSpin()</div></div></div>
+      </div>
+    </div>
+    <p class="foot">Izvedene klase imaju samo konstruktor koji postavlja podatke – sva logika (CP, HP, šteta) naslijeđena je iz bazne klase.</p>
+  </div>
+</section>
+
+<!-- 9 nasljedivanje kod -->
+<section class="s">
+  <div class="in g2 w">
+    <div>
+      <h2>Izvedena klasa postavlja podatke</h2>
+      <ul class="l">
+        <li>konstruktor puni naslijeđene <code>protected</code> atribute</li>
+        <li>brzi napad je objekt druge hijerarhije: <code>new QuickAttack()</code></li>
+        <li>podaci dolaze iz učenikova papira – svatko ima svoje pokemone</li>
+      </ul>
+      <div class="thumbs" style="margin-top:.8em"><img class="thumb" src="img/pikachu.jpg" alt="Pikachu"></div>
+    </div>
+<pre><span class="t">class</span> QuickAttack : <span class="t">public</span> FastMove
+{
+    <span class="t">public</span>:
+        QuickAttack()
+        {
+            name = <span class="q">"Quick Attack"</span>;
+            move_type = Normal;
+            damage = <span class="n">5</span>;
+        }
+};
+
+<span class="t">class</span> Pikachu : <span class="t">public</span> Pokemon
+{
+    <span class="t">public</span>:
+        Pikachu()
+        {
+            name = <span class="q">"Pikachu"</span>;
+            type1 = Electric;
+            type2 = None;
+            base_attack = <span class="n">112</span>;
+            base_defense = <span class="n">96</span>;
+            base_stamina = <span class="n">111</span>;
+            iv_attack = <span class="n">15</span>; <span class="c">// u igri se dodjeljuju random od 0 do 15</span>
+            iv_defense = <span class="n">15</span>;
+            iv_stamina = <span class="n">15</span>;
+            level = <span class="n">1</span>;
+            fastMove = <span class="t">new</span> QuickAttack();
+        }
+};</pre>
+  </div>
+</section>
+
+<!-- 10 polimorfizam -->
+<section class="s">
+  <div class="in g2 w">
+    <div>
+      <h2>Polimorfizam: jedan Pokedex za sve</h2>
+      <ul class="l">
+        <li>polje <span class="k">pokazivača na baznu klasu</span> čuva različite vrste</li>
+        <li>petlja ne zna je li to Pikachu ili Charizard – i ne treba znati</li>
+        <li><code>FastMove*</code> pokazuje na bilo koji brzi napad</li>
+        <li>prirodan nastavak: <code>virtual</code> metode i nadjačavanje</li>
+      </ul>
+    </div>
+<pre><span class="t">int</span> main()
+{
+    Pokemon **pokedex = <span class="t">new</span> Pokemon*[<span class="n">2</span>];
+    pokedex[<span class="n">0</span>] = <span class="t">new</span> Pikachu();
+    pokedex[<span class="n">1</span>] = <span class="t">new</span> Charizard();
+    pokedex[<span class="n">0</span>]-&gt;setLevel(<span class="n">30</span>);
+    pokedex[<span class="n">1</span>]-&gt;setLevel(<span class="n">30</span>);
+
+    <span class="t">for</span>(<span class="t">int</span> i = <span class="n">0</span>; i &lt; <span class="n">2</span>; i++)
+    {
+        cout &lt;&lt; pokedex[i]-&gt;getName() &lt;&lt; <span class="q">" "</span>;
+        cout &lt;&lt; pokedex[i]-&gt;getLevel() &lt;&lt; <span class="q">" "</span>;
+        cout &lt;&lt; pokedex[i]-&gt;getAttack() &lt;&lt; <span class="q">" "</span>;
+        cout &lt;&lt; pokedex[i]-&gt;getDefense() &lt;&lt; <span class="q">" "</span>;
+        cout &lt;&lt; pokedex[i]-&gt;getStamina() &lt;&lt; <span class="q">" "</span>;
+        cout &lt;&lt; pokedex[i]-&gt;getCP() &lt;&lt; <span class="q">" "</span>;
+        cout &lt;&lt; pokedex[i]-&gt;getHP() &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; pokedex[<span class="n">0</span>]-&gt;moveDamage(*pokedex[<span class="n">1</span>]) &lt;&lt; <span class="q">" "</span>;
+    cout &lt;&lt; pokedex[<span class="n">1</span>]-&gt;moveDamage(*pokedex[<span class="n">0</span>]) &lt;&lt; endl;
+
+    <span class="t">return</span> <span class="n">0</span>;
+}</pre>
+  </div>
+</section>
+
+<!-- 11 obrnuta ucionica -->
+<section class="s f">
+  <div class="in">
+    <h2>Obrnuta učionica: 1 + kod kuće + 2</h2>
+    <div class="flow">
+      <div><small>Škola · 1 sat</small><h3>Teorija</h3><p>Principi igre PokemonGO: tipovi, level, CPM, statistike, formule.</p></div>
+      <div><small>Kod kuće</small><h3>Priprema</h3><p>Izvori, UML dijagram, odabir vlastitih pokemona i napada, podaci na A4.</p></div>
+      <div><small>Škola · blok 2 sata</small><h3>Kiosk</h3><p>Implementacija u OneCompileru samo uz svoj papir.</p></div>
+      <div><small>Nakon sata</small><h3>Povratna informacija</h3><p>Bilješka i ocjena za svakog učenika.</p></div>
+    </div>
+    <p class="foot" style="margin-top:1.4em">Vrijeme u školi troši se na ono najvrjednije – <b>pisanje i razumijevanje koda</b> uz nastavnika.</p>
+  </div>
+</section>
+
+<!-- 12 teorija -->
+<section class="s">
+  <div class="in">
+    <h2>Sat teorije: kako igra računa</h2>
+    <div class="g3">
+      <div class="box"><h3>Tipovi</h3><p>Svaki pokemon ima <b>jedan ili dva</b> tipa, svaki napad jedan.</p></div>
+      <div class="box"><h3>Efektivnost</h3><p>Koeficijenti u <b>2D polju</b> tipova – npr. Electric → Ground = 0,391.</p></div>
+      <div class="box"><h3>Level i CPM</h3><p>Level 1 – 51, korak 0,5. CPM (Combat Power Multiplier) ovisi o levelu.</p></div>
+      <div class="box"><h3>Bazne vrijednosti</h3><p>Ovise o vrsti: Pikachu 112 / 96 / 111, Charizard 223 / 173 / 186.</p></div>
+      <div class="box"><h3>Individualne (IV)</h3><p>Svaki primjerak ima svoje: attack, defense, stamina od <b>0 do 15</b>.</p></div>
+      <div class="box"><h3>Brzi napad</h3><p>Naziv, tip i damage – Quick Attack (Normal, 5), Fire Spin (Fire, 11).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 tipovi -->
+<section class="s">
+  <div class="in g2 w">
+    <div>
+      <h2>Efektivnost napada</h2>
+      <p>Šteta se množi koeficijentom <b>EFF</b> iz tablice: 1,6 · 1 · 0,625 · 0,391. Kod dvostrukog tipa koeficijenti se množe.</p>
+      <p>Napad istog tipa kao napadač dobiva <b>STAB = 1,2</b>.</p>
+      <p class="mute">U C++ tablica je 2D polje; 0. redak i 0. stupac (tip None) popunjeni su s 1.</p>
+    </div>
+    <div><img class="shot" src="img/tipovi.jpg" alt="Tablica efektivnosti tipova: retci su tipovi napada, stupci tipovi branitelja, s vrijednostima 1,6, 0,625 i 0,391"><p class="cap">Retci: tip napada · stupci: tip branitelja · prazno = 1</p></div>
+  </div>
+</section>
+
+<!-- 14 IV -->
+<section class="s">
+  <div class="in g2 w">
+    <div>
+      <h2>Isti pokemon, različit CP</h2>
+      <p>Tri primjerka iste vrste razlikuju se po <span class="k">individualnim vrijednostima</span> (trake attack, defense, HP) i levelu – zato imaju različit CP i HP.</p>
+      <p class="mute">U klasi: iste bazne vrijednosti (vrsta), različiti <code>iv_*</code> i <code>level</code> (objekt).</p>
+    </div>
+    <img class="shot" src="img/iv.jpg" alt="Tri snimke zaslona istog pokemona s različitim CP-om i trakama individualnih vrijednosti" style="max-height:66dvh;width:auto;margin:auto">
+  </div>
+</section>
+
+<!-- 15 CP kalkulator -->
+<section class="s">
+  <div class="in g2">
+    <div>
+      <h2>CP i HP – isprobajte</h2>
+      <p class="mute">attack = (base + iv) × CPM<br>CP = max(⌊attack × √(defense × stamina) / 10⌋, 10)<br>HP = ⌊stamina⌋</p>
+      <p>Pikachu, level 30, IV 15/15/15 → <b>CP 804, HP 92</b>.<br>Charizard, isto → <b>CP 2476, HP 147</b>.</p>
+    </div>
+    <div class="ia" id="cpw">
+      <div class="seg" id="cpP"><button aria-pressed="true" data-p="Pikachu"><img src="img/pikachu.jpg" alt="">Pikachu</button><button aria-pressed="false" data-p="Charizard"><img src="img/charizard.jpg" alt="">Charizard</button></div>
+      <label>Level <input type="range" min="1" max="51" step="0.5" value="30" id="cpL"><output id="oL">30</output></label>
+      <label>IV attack <input type="range" min="0" max="15" value="15" id="cpA"><output id="oA">15</output></label>
+      <label>IV defense <input type="range" min="0" max="15" value="15" id="cpD"><output id="oD">15</output></label>
+      <label>IV stamina <input type="range" min="0" max="15" value="15" id="cpS"><output id="oS">15</output></label>
+      <div class="out" style="margin-top:.6em">
+        <div><small>attack</small><b id="rA"></b></div><div><small>defense</small><b id="rD"></b></div><div><small>stamina</small><b id="rS"></b></div>
+        <div class="hl"><small>CP</small><b id="rCP"></b></div><div class="hl"><small>HP</small><b id="rHP"></b></div><div><small>CPM</small><b id="rM"></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 steta -->
+<section class="s">
+  <div class="in">
+    <h2>Efektivna šteta brzog napada</h2>
+    <p style="max-width:none"><code style="font-size:1em">moveDamage = ⌊0,65 × damage × attack₁ / defense₂ × STAB × EFF⌋ + 1</code></p>
+    <div class="g2" style="align-items:start">
+      <div class="box">
+        <div class="thumbs" style="align-items:center;margin-bottom:.5em"><img class="thumb" style="width:64px" src="img/pikachu.jpg" alt="Pikachu"><b>→</b><img class="thumb" style="width:64px" src="img/charizard.jpg" alt="Charizard"><span class="mute">Quick Attack</span></div>
+        <p>⌊0,65 · 5 · 92,9 / 137,56 · 1 · 1⌋ + 1 = ⌊2,195⌋ + 1</p>
+        <p class="big" style="margin-top:.2em">3</p>
+        <p class="mute">STAB 1 (Normal ≠ Electric), EFF 1 · Charizard HP 147 → 144</p>
+      </div>
+      <div class="box">
+        <div class="thumbs" style="align-items:center;margin-bottom:.5em"><img class="thumb" style="width:64px" src="img/charizard.jpg" alt="Charizard"><b>→</b><img class="thumb" style="width:64px" src="img/pikachu.jpg" alt="Pikachu"><span class="mute">Fire Spin</span></div>
+        <p>⌊0,65 · 11 · 174,145 / 81,2 · 1,2 · 1⌋ + 1 = ⌊18,4⌋ + 1</p>
+        <p class="big" style="margin-top:.2em">19</p>
+        <p class="mute">STAB 1,2 (Fire = Fire), EFF 1 · Pikachu HP 92 → 73</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 kod kuce -->
+<section class="s">
+  <div class="in g2" style="align-items:start">
+    <div>
+      <h2>Kod kuće: priprema na jednom papiru</h2>
+      <ul class="l">
+        <li>proučavaju <span class="k">provjerene izvore</span>, a ne nasumične odgovore</li>
+        <li>crtaju <span class="k">UML dijagram</span> klasa</li>
+        <li>biraju <span class="k">svoje</span> pokemone i napade – svatko različite</li>
+        <li>zapisuju podatke na <b>jedan A4 papir, bez koda</b></li>
+      </ul>
+      <p class="foot"><a class="link" href="https://pokemon.gameinfo.io/">pokemon.gameinfo.io</a> · <a class="link" href="https://pvpoke.com/moves/">pvpoke.com/moves</a> · <a class="link" href="https://pokemongohub.net/post/article/pokemon-go-cpm-list/">CPM lista</a> · <a class="link" href="https://pvpoke.com/battle/">pvpoke.com/battle</a></p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div><img class="shot" src="img/gameinfo-pikachu.jpg" alt="Stranica pokemon.gameinfo.io za Pikachua: tip Electric i najbolji napadi" style="max-height:30dvh;width:auto"><p class="cap">pokemon.gameinfo.io – tipovi i bazne vrijednosti</p></div>
+      <div><img class="shot" src="img/pvpoke-moves.jpg" alt="Stranica pvpoke.com/moves: Quick Attack, tip normal, damage 5" style="max-height:30dvh;width:auto"><p class="cap">pvpoke.com/moves – tip i damage brzog napada</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 kiosk -->
+<section class="s f">
+  <div class="in g2">
+    <div>
+      <h2>Blok sat vježbi u Kiosk načinu</h2>
+      <ul class="l">
+        <li>računalo je zaključano na <b>OneCompiler</b> – bez preglednika i bez UI alata</li>
+        <li>dopušten je samo <b>vlastiti A4 papir</b> bez napisanog koda</li>
+        <li>smiju si pomagati – razgovorom</li>
+        <li>mobiteli nisu dopušteni</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p class="big">2 sata</p>
+      <p style="margin-top:.5em">od praznog editora do programa koji ispisuje sve podatke i efektivnu štetu u oba smjera</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 UI -->
+<section class="s">
+  <div class="in">
+    <h2>Zašto Kiosk baš u doba UI-ja?</h2>
+    <div class="g3">
+      <div class="box"><h3>UI piše kod u sekundi</h3><p>Zadatak kod kuće više ne dokazuje da je učenik razumio OOP. Provjera mora pokazati <b>što zna sam</b>.</p></div>
+      <div class="box"><h3>Papir je dokaz pripreme</h3><p>UML i podaci na A4 pokazuju da je učenik razmišljao o modelu – kod mora nastati iz njegove glave.</p></div>
+      <div class="box"><h3>UI ostaje alat za učenje</h3><p>Kod kuće smije objašnjavati i ispitivati. U Kiosku se vidi što je od toga ostalo.</p></div>
+    </div>
+    <p class="foot" style="margin-top:1.2em">Obrnuta učionica premješta „lako delegiranje” kući, a <b>samostalnu izvedbu</b> u učionicu, pod nadzor nastavnika.</p>
+  </div>
+</section>
+
+<!-- 20 zadatak -->
+<section class="s">
+  <div class="in">
+    <h2>Zadatak</h2>
+    <div class="g2" style="align-items:start">
+      <ul class="l">
+        <li>dvije izvedene klase iz <code>FastMove</code> s konstruktorom (naziv, tip, damage)</li>
+        <li>dvije izvedene klase iz <code>Pokemon</code>: tipovi, bazne i individualne vrijednosti, level, brzi napad</li>
+        <li>enkapsulacija atributa u svim klasama</li>
+      </ul>
+      <ul class="l">
+        <li>metode za izračun CP-a i HP-a</li>
+        <li>dva pokemona u dinamički alociranom polju <code>pokedex</code> (polje pokazivača na <code>Pokemon</code>)</li>
+        <li>ispis svih podataka i efektivne štete brzog napada u oba smjera</li>
+      </ul>
+    </div>
+    <p class="foot" style="margin-top:1em">Svaki učenik ima različite pokemone i napade.</p>
+  </div>
+</section>
+
+<!-- 21 vrednovanje -->
+<section class="s">
+  <div class="in g2">
+    <div>
+      <h2>Provjera i vrednovanje</h2>
+      <ul class="l">
+        <li>učenik sam provjerava rezultat na <b>pvpoke.com/battle</b> – prelaskom miša preko oznaka na vremenskoj crti vidi efektivnu štetu</li>
+        <li>vrednuje se svaki dio zadatka: klase, enkapsulacija, CP/HP, pokedex, ispis</li>
+        <li>učenik dobiva <span class="k">bilješku</span> s povratnom informacijom i <span class="k">ocjenu</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Što time dobivamo</h3>
+      <ul class="l">
+        <li>točnost koju potvrđuje vanjski izvor, ne nastavnik</li>
+        <li>individualna rješenja bez prepisivanja</li>
+        <li>uvid u stvarno razumijevanje svakog učenika</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 22 QR -->
+<section class="s f">
+  <div class="in g2">
+    <div>
+      <h2>Vaš red: uhvatite koncepte!</h2>
+      <p>Skenirajte QR kod – kratki kviz i tri igrice:</p>
+      <ul class="l">
+        <li>kviz razumijevanja (18 pitanja)</li>
+        <li>efektivnost tipova</li>
+        <li>izračunaj štetu brzog napada</li>
+        <li>četiri stupa OOP-a</li>
+      </ul>
+      <p class="foot"><a class="link" id="qlink" href="#"></a></p>
+      <details class="ia" style="color:var(--ink);margin-top:.6em"><summary style="cursor:pointer;font-size:.8em">Promijeni poveznicu za QR kod</summary>
+        <input type="url" id="qurl" style="width:100%;margin-top:.5em" aria-label="Poveznica na kviz"></details>
+    </div>
+    <div class="qr" id="qr"></div>
+  </div>
+</section>
+
+<!-- 23 hvala -->
+<section class="s f">
+  <div class="in g2">
+    <div>
+      <h1>Hvala!</h1>
+      <p style="font-size:1.3em">Pitanja, iskustva, ideje?</p>
+      <p class="who"><b>Zlatko Damijanić, mag. inf. et math.</b>nastavnik mentor stručno-teorijske nastave iz područja programiranja</p>
+    </div>
+    <div class="logo"><div class="thumbs"><img class="thumb" src="img/pikachu.jpg" alt="Pikachu"><img class="thumb" src="img/charizard.jpg" alt="Charizard"></div></div>
+  </div>
+</section>
+
+</div>
+
+<div class="ctl">
+  <button id="prev" aria-label="Prethodni slajd">←</button>
+  <div class="prog"><i id="bar"></i></div>
+  <span class="num" id="num">1 / 23</span>
+  <button id="next" aria-label="Sljedeći slajd">→</button>
+  <button id="fs" aria-label="Cijeli zaslon">⛶</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const deck=$('deck'),N=deck.children.length;
+let cur=0,lock=0;
+function show(i){$('num').textContent=(i+1)+' / '+N;$('bar').style.width=((i+1)/N*100)+'%'}
+function go(i,smooth=true){
+  i=Math.max(0,Math.min(N-1,i));cur=i;lock=Date.now()+900;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
+  show(i);
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+}
+deck.addEventListener('scroll',()=>{if(Date.now()<lock)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;show(i)}},{passive:true});
+addEventListener('resize',()=>go(cur,false));
+const skip=e=>e.target.closest('a,button,input,select,label,summary,details,textarea,.ia,pre');
+document.addEventListener('click',e=>{if(skip(e)||getSelection().toString())return;go(cur+1)});
+document.addEventListener('contextmenu',e=>{if(skip(e))return;e.preventDefault();go(cur-1)});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,select,textarea'))return;
+  const k=e.key,onCtl=e.target.closest('button,a,summary');
+  if(['ArrowRight','PageDown'].includes(k)||([' ','Enter'].includes(k)&&!onCtl)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='f'||k==='F')fs();
+});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('fs').onclick=fs;
+const m=/^#s(\d+)$/.exec(location.hash);
+requestAnimationFrame(()=>go(m?+m[1]-1:0,false));
+
+/* CP kalkulator – CP_scalar iz nastavne prezentacije (pokemongohub.net) */
+const CPM=[0.094,0.1351374318,0.16639787,0.192650919,0.21573247,0.2365726613,0.25572005,0.2735303812,0.29024988,0.3060573775,0.3210876,0.3354450362,0.34921268,0.3624577511,0.3752356,0.387592416,0.39956728,0.4111935514,0.4225,0.4329264091,0.44310755,0.4530599591,0.4627984,0.472336093,0.48168495,0.4908558003,0.49985844,0.508701765,0.51739395,0.5259425113,0.5343543,0.5426357375,0.5507927,0.5588305862,0.5667545,0.5745691333,0.5822789,0.5898879072,0.5974,0.6048236651,0.6121573,0.6194041216,0.6265671,0.6336491432,0.64065295,0.6475809666,0.65443563,0.6612192524,0.667934,0.6745818959,0.6811649,0.6876849038,0.69414365,0.70054287,0.7068842,0.7131691091,0.7193991,0.7255756136,0.7317,0.7347410093,0.7377695,0.7407855938,0.74378943,0.7467812109,0.74976104,0.7527290867,0.7556855,0.7586303683,0.76156384,0.7644860647,0.76739717,0.7702972656,0.7731865,0.7760649616,0.77893275,0.7817900548,0.784637,0.7874736075,0.7903,0.792803968,0.79530001,0.797800015,0.8003,0.802799995,0.8053,0.8078,0.81029999,0.812799985,0.81529999,0.81779999,0.82029999,0.82279999,0.82529999,0.82779999,0.83029999,0.83279999,0.83529999,0.83779999,0.84029999,0.84279999,0.84529999];
+const B={Pikachu:[112,96,111],Charizard:[223,173,186]};
+let pk='Pikachu';
+const nf=(n,d)=>n.toLocaleString('hr-HR',{maximumFractionDigits:d});
+function calc(){
+  const lv=+$('cpL').value,c=CPM[Math.round((lv-1)*2)],b=B[pk],iv=[$('cpA'),$('cpD'),$('cpS')].map(x=>+x.value);
+  $('oL').textContent=nf(lv,1);['oA','oD','oS'].forEach((o,i)=>$(o).textContent=iv[i]);
+  const a=(b[0]+iv[0])*c,d=(b[1]+iv[1])*c,s=(b[2]+iv[2])*c;
+  $('rA').textContent=nf(a,2);$('rD').textContent=nf(d,2);$('rS').textContent=nf(s,2);$('rM').textContent=nf(c,4);
+  $('rCP').textContent=Math.max(Math.floor(a*Math.sqrt(d*s)/10),10);$('rHP').textContent=Math.floor(s);
+}
+$('cpw').addEventListener('input',calc);
+$('cpP').querySelectorAll('button').forEach(b=>b.onclick=()=>{pk=b.dataset.p;$('cpP').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+calc();
+
+/* QR */
+const DEF='https://zdamijan.github.io/pokemon-go/kviz/';
+let url=DEF;try{url=localStorage.getItem('pgo-qr-gh')||DEF}catch(e){}
+function qr(){
+  $('qlink').textContent=url;$('qlink').href=url;$('qurl').value=url;$('qr').innerHTML='';
+  if(window.QRCode)new QRCode($('qr'),{text:url,width:600,height:600,colorDark:'#1d2633',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  else $('qr').innerHTML='<p style="color:#1d2633;text-align:center">QR kod se nije učitao – koristite poveznicu.</p>';
+}
+$('qurl').addEventListener('change',()=>{url=$('qurl').value.trim()||DEF;try{localStorage.setItem('pgo-qr-gh',url)}catch(e){}qr()});
+qr();
+}
+</script>
+</body>
+</html>

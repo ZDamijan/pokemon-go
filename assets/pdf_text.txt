@@ -1,0 +1,212 @@
+
+--- SLIDE 1 (1 images) ---
+Napredno i objektno programiranje
+Pokemon GO - PvP Battles
+3.G - Tehničar za računalstvo (041624)
+Zlatko Damijanić, mag. inf. et math.
+zlatko.damijanic@skole.hr
+
+--- SLIDE 2 (2 images) ---
+PokemonGO
+➔2016. godine
+➔Niantic, San Francisco, SAD
+➔mobilna aplikacija
+➔igra s proširenom stvarnosti
+➔za Android i iOS bazirana na GPS lokaciji
+➔freemium
+
+--- SLIDE 3 (1 images) ---
+Borbe unutar igre
+1. Gym Battle
+2. Raid Battle
+3. PvP battle = Player vs. Player
+
+--- SLIDE 4 (1 images) ---
+Tipovi pokemona i napada
+➔svaki pokemon ima jedan ili dva tipa
+➔svaki napad je određenog tipa
+➔tipove pokemona možete pronaći na
+https://pokemon.gameinfo.io/
+
+--- SLIDE 5 (1 images) ---
+Pr. Pikachu
+➔name = "Pikachu";
+➔type1 = Electric;
+➔type2 = None;
+
+--- SLIDE 6 (1 images) ---
+Pr. Charizard
+➔name = "Charizard";
+➔type1 = Fire;
+➔type2 = Flying;
+
+--- SLIDE 7 (0 images) ---
+Tipovi pokemona i napada
+➔važni kod određivanja efektivnosti napada
+➔npr. ako je napad tipa “Electric”, a tip pokemona kojeg se 
+napada “Ground” tada se jačina napada množi sa 0.391
+➔koeﬁcijente efektivnosti napada možete vidjeti na 
+sljedećem slajdu
+➔u C++ su spremljeni u 2D polje, pri čemu je 0-ti redak i 0-ti 
+stupac popunjen s 1
+
+--- SLIDE 8 (1 images) ---
+
+--- SLIDE 9 (1 images) ---
+
+--- SLIDE 10 (0 images) ---
+Level pokemona
+➔svaki pokemon ima svoj level
+◆ﬂoat level;
+➔level pokemona je u rasponu od 1 do 51 korakom 0.5
+➔CPM = Combat Power Multiplier
+➔koeﬁcijent koji ovisi o levelu pokemona
+➔vrijednosti možete pronaći na 
+https://pokemongohub.net/post/article/pokemon-go-cpm-list/
+
+--- SLIDE 11 (1 images) ---
+
+--- SLIDE 12 (0 images) ---
+Brzi napad (Fast Move)
+➔određenog je tipa (kao i za pokemone)
+➔svaka pokemon ima brzi napad i napunjeni napad
+➔napunjeni napad je moguće izvesti samo ako se sakupi 
+dovoljno energije koja se dobiva svakim brzim napadom
+➔podatke možete pronaći na
+https://pvpoke.com/moves/
+
+--- SLIDE 13 (1 images) ---
+Pr. Quick Attack
+➔name = "Quick Attack";
+➔move_type = Normal;
+➔damage = 5;
+
+--- SLIDE 14 (1 images) ---
+Pr. Fire Spin
+➔name = "Fire Spin";
+➔move_type = Fire;
+➔damage = 11;
+
+--- SLIDE 15 (1 images) ---
+
+--- SLIDE 16 (0 images) ---
+Bazične vrijednosti
+➔svaka vrsta pokemona ima bazične vrijednosti
+◆int base_attack;
+◆int base_defense;
+◆int base_stamina;
+➔bazične vrijednosti možete pronaći na
+https://pokemon.gameinfo.io/
+
+--- SLIDE 17 (1 images) ---
+Pr. Pikachu
+➔base_attack = 112;
+➔base_defense = 96;
+➔base_stamina = 111;
+
+--- SLIDE 18 (1 images) ---
+Pr. Charizard
+➔base_attack = 223;
+➔base_defense = 173;
+➔base_stamina = 186;
+
+--- SLIDE 19 (0 images) ---
+Individualne vrijednosti
+➔svaka pokemon ima i svoje individualne vrijednosti
+◆int iv_attack;
+◆int iv_defense;
+◆int iv_stamina;
+➔individualne vrijednosti su u rasponu od 0 do 15
+
+--- SLIDE 20 (1 images) ---
+
+--- SLIDE 21 (0 images) ---
+Izračun kombiniranih vrijednosti
+➔bazičnim vrijednostima se dodaju individualne vrijednosti i 
+to se množi s CPM-om
+◆double attack = (base_attack + iv_attack) * CPM
+◆double defense = (base_defense + iv_defense) * CPM
+◆double stamina = (base_stamina + iv_stamina ) * CPM
+
+--- SLIDE 22 (3 images) ---
+Combat Power (CP) i Health Power (HP)
+
+--- SLIDE 23 (0 images) ---
+Pr. Pikachu
+➔
+base_attack = 112;
+➔
+base_defense = 96;
+➔
+base_stamina = 111;
+➔
+iv_attack = 15;
+➔
+iv_defense = 15;
+➔
+iv_stamina = 15;
+➔
+level = 30;
+➔
+attack = 92.9;
+➔
+defense = 81.2;
+➔
+stamina = 92.1942;
+➔
+CP = 804;
+➔
+HP = 92;
+
+--- SLIDE 24 (0 images) ---
+Pr. Charizard
+➔
+base_attack = 223;
+➔
+base_defense = 173;
+➔
+base_stamina = 186;
+➔
+iv_attack = 15;
+➔
+iv_defense = 15;
+➔
+iv_stamina = 15;
+➔
+level = 30;
+➔
+attack = 174.145;
+➔
+defense = 137.56;;
+➔
+stamina = 147.072;
+➔
+CP = 2476;
+➔
+HP = 147;
+
+--- SLIDE 25 (1 images) ---
+Izračun efektivne jačine napada
+➔
+pokemon1 
+  
+attack1, defense1, stamina1, CP1, HP1
+koristi brzi napad 
+base_damage 
+na pokemonu2       
+attack2, defense2, stamina2, CP2, HP2
+➔
+ako je napad istog tipa kao i pokemon koji napada tada je 
+STAB = 1.2, inače je 1
+➔
+EFF je koeﬁcijent efektivnosti napada dobiven iz tablice (2D polja)
+
+--- SLIDE 26 (1 images) ---
+Pr. Pikachu napada Charizarda
+
+--- SLIDE 27 (2 images) ---
+Pr. Charizard napada Pikachu
+
+--- SLIDE 28 (1 images) ---
+
+--- SLIDE 29 (1 images) ---

@@ -1,0 +1,19 @@
+Za pomoć pogledajte prezentaciju na Classroomu.
+Radit će te u oneCompileru u Kiosku, smijete imati jedan papir A4 bez napisanih kodova. Smijete si pomagati, ali mobitele ne smijete koristiti. Svatko od vas mora imati različite pokemone i napade.
+
+Zadatak.
+
+Napraviti dvije izvedene klase iz klase "FastMove" (pr. ThunderShock i FireSpin) i napisati odgovarajući konstruktor koji postavlja naziv, tip napada i damage. (podaci na https://pvpoke.com/moves/)
+
+Napraviti dvije izvedene klase iz klase "Pokemon" (pr. Pikachu i Charizard) i napisati odgovarajući konstruktor koji postavlja tip pokemona (moguća su dva tipa), bazne vrijednosti za attack, defense i stamina, individualne vrijednosti za attack, defense i stamina, level i brzi napad. (podaci na https://pokemon.gameinfo.io/)
+
+Napraviti enkapsulaciju atributa u svim klasama.
+
+Dodati metode za izračun CP i HP.
+(provjera na https://pvpoke.com/battle/)
+
+U programu kreirati dva pokemona i spremiti ih u dinamički alocirano polje "pokedex" (polje pokazivača na klasu "Pokemon").
+
+Program treba ispisivati sve podatke pokemona (kao na screenshotu), efektivne vrijednosti brzog napada prvog pokemona na drugoga i obrnuto.
+
+Za provjeru rješenja koristite web stranicu https://pvpoke.com/battle/ (nakon što pritisnete žuti gumb "Battle" prijeđite mišem preko oznaka na vremenskoj liniji gdje će vam se pokazati efektivna vrijednost brzog i napunjenog napada) kao na slici "PokemonGO.jpg".
