@@ -124,8 +124,10 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .ocwin{overflow:hidden;border-radius:14px}
 .ocnarrow .ocbar{display:flex}
 .ocnarrow .ocwin{border-radius:0 0 14px 14px}
-.ocnarrow .ocwin .oc{width:165%;max-width:none;border-radius:0}
-.ocnarrow.ocout .ocwin .oc{width:265%;transform:translateX(calc(-100% + var(--ocw)))}
+.ocnarrow .ocwin .oc{width:calc((100% + var(--ocsb)) / .62);max-width:none;border-radius:0;transform:translateX(calc(-1 * var(--ocsb)))}
+#ocbox,#solbox{--ocsb:42px}
+.ocnarrow:has(iframe) .ocfs{top:6px;bottom:auto;right:6px;font-size:14px;padding:.45em .9em;box-shadow:none}
+.ocnarrow.ocout .ocwin .oc{width:calc(100% / .39);transform:translateX(calc(-100% + var(--ocw)))}
 .ocnarrow .ocwin .oc.lock,.ocnarrow .ocwin pre.oc{width:100%;transform:none}
 .ocnarrow:not(:has(iframe)) .ocbar{display:none}
 .ocnarrow:not(:has(iframe)) .ocwin{border-radius:14px}
@@ -576,7 +578,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in">
     <h2>Početni kod u OneCompileru</h2>
     <p>Učenici dobivaju ovaj kod na početku bloka vježbi i dopunjuju ga u Kiosk načinu – uz svoj papir.</p>
-    <div id="ocbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">▶ Run</button><button type="button" class="ocv on" data-v="code">Kod</button><button type="button" class="ocv" data-v="out">Izlaz</button></div><div class="ocwin"><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div></div>
+    <div id="ocbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div></div>
     <p class="foot"><a class="link" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener">onecompiler.com/cpp/42xtan7sk</a></p>
   </div>
 </section>
@@ -658,7 +660,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in">
     <h2>Rješenje u OneCompileru</h2>
     <p>Level 30, IV 15/15/15 – pritisnite <b>Run</b>: CP 804 / 2476, HP 92 / 147, šteta 3 / 19 → Charizard pobjeđuje s 132 HP.</p>
-    <div id="solbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">▶ Run</button><button type="button" class="ocv on" data-v="code">Kod</button><button type="button" class="ocv" data-v="out">Izlaz</button></div><div class="ocwin"><form class="oc lock ia" id="solform" autocomplete="off">
+    <div id="solbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><form class="oc lock ia" id="solform" autocomplete="off">
       <b>🔒 Rješenje je zaključano</b>
       <label for="solpin">Upišite PIN</label>
       <div class="row"><input type="password" id="solpin" inputmode="numeric" autocomplete="off"><button type="submit">Otključaj</button></div>
@@ -833,7 +835,7 @@ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 /* OneCompiler na uskom zaslonu: vlastiti Run i prebacivanje Kod / Izlaz (iframe je širi od okvira) */
 const ocBoxes=[$('ocbox'),$('solbox')];
 const ocView=(box,v)=>{box.classList.toggle('ocout',v==='out');box.querySelectorAll('.ocv').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
-const ocFit=()=>ocBoxes.forEach(box=>{const w=box.querySelector('.ocwin').clientWidth;box.style.setProperty('--ocw',w+'px');box.classList.toggle('ocnarrow',w<640)});
+const ocFit=()=>{ocBoxes.forEach(box=>{const w=box.querySelector('.ocwin').clientWidth;box.style.setProperty('--ocw',w+'px');box.classList.toggle('ocnarrow',w<640)});ocLabel()};
 ocBoxes.forEach(box=>{
   box.querySelectorAll('.ocv').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ocView(box,b.dataset.v)}));
   box.querySelector('.ocrun').addEventListener('click',e=>{e.stopPropagation();
@@ -849,8 +851,9 @@ ocFit();addEventListener('resize',ocFit);document.addEventListener('fullscreench
     if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
 }
 /* OneCompiler na cijelom zaslonu; ako preglednik ne dopušta fullscreen, okvir se raširi preko cijelog prozora */
-const ocLabel=()=>document.querySelectorAll('.ocfs').forEach(b=>{const x=b.parentElement;
-  b.textContent=(document.fullscreenElement===x||x.classList.contains('ocmax'))?'✕ Izađi':'⛶ Cijeli zaslon'});
+function ocLabel(){document.querySelectorAll('.ocfs').forEach(b=>{const x=b.parentElement,on=document.fullscreenElement===x||x.classList.contains('ocmax');
+  const small=x.classList.contains('ocnarrow')&&x.querySelector('iframe');
+  b.textContent=on?(small?'✕':'✕ Izađi'):(small?'⛶':'⛶ Cijeli zaslon')})}
 document.querySelectorAll('.ocfs').forEach(b=>{
   const box=b.parentElement;
   b.addEventListener('click',async e=>{e.stopPropagation();
@@ -894,7 +897,7 @@ if(/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
   const o=document.createElement('iframe');
   o.src='https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark&listenToEvents=true';
   o.title='Početni kod – OneCompiler (C++)';o.className='oc';o.loading='lazy';
-  $('ocbox').querySelector('.vlink').replaceWith(o);
+  $('ocbox').querySelector('.vlink').replaceWith(o);ocFit();
 }
 
 /* Rješenje: šifrirano (AES-256-GCM, ključ iz PIN-a preko PBKDF2-SHA256); otključava se PIN-om, ništa se ne sprema */
@@ -907,7 +910,7 @@ function showSolution(code){
   f.title='Rješenje – OneCompiler (C++)';f.className='oc';
   const send=()=>f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:[{name:'Main.cpp',content:code}]},'*');
   f.addEventListener('load',()=>{send();setTimeout(send,1500);setTimeout(send,4000)});
-  $('solform').replaceWith(f);
+  $('solform').replaceWith(f);ocFit();
 }
 $('solform').addEventListener('submit',async e=>{
   e.preventDefault();
