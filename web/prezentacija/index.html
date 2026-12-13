@@ -117,10 +117,25 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .vlink small{color:#cfdbec}
 .oc{width:100%;height:min(54dvh,720px);border:0;border-radius:14px;background:#0f141c;display:block}
 #ocbox,#solbox{position:relative}
+.ocbar{display:none;gap:6px;padding:6px;background:#1b222c;border-radius:14px 14px 0 0}
+.ocbar button{font:inherit;font-size:14px;font-weight:700;padding:.45em .9em;border-radius:8px;border:0;cursor:pointer;background:#2b3542;color:#e6edf3}
+.ocbar .ocrun{background:#e5484d;color:#fff}
+.ocbar .on{background:var(--yel);color:#1d2633}
+.ocwin{overflow:hidden;border-radius:14px}
+.ocnarrow .ocbar{display:flex}
+.ocnarrow .ocwin{border-radius:0 0 14px 14px}
+.ocnarrow .ocwin .oc{width:165%;max-width:none;border-radius:0}
+.ocnarrow.ocout .ocwin .oc{width:265%;transform:translateX(calc(-100% + var(--ocw)))}
+.ocnarrow .ocwin .oc.lock,.ocnarrow .ocwin pre.oc{width:100%;transform:none}
+.ocnarrow:not(:has(iframe)) .ocbar{display:none}
+.ocnarrow:not(:has(iframe)) .ocwin{border-radius:14px}
+.deck.noswipe{overflow-x:hidden}
 .ocfs{position:absolute;right:.6em;bottom:.6em;z-index:2;font:inherit;font-size:.75em;font-weight:700;padding:.35em .8em;border:0;border-radius:8px;background:rgba(255,203,5,.92);color:#1d2633;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .ocfs:hover{background:var(--yel)}
 #ocbox:fullscreen,#solbox:fullscreen,.ocmax{background:#0f141c;padding:0}
 .ocmax{position:fixed!important;inset:0;z-index:1000}
+#ocbox:fullscreen,#solbox:fullscreen,.ocmax{display:flex;flex-direction:column}
+#ocbox:fullscreen .ocwin,#solbox:fullscreen .ocwin,.ocmax .ocwin{flex:1;border-radius:0}
 #ocbox:fullscreen .oc,#solbox:fullscreen .oc,.ocmax .oc{height:100%;border-radius:0}
 .oc.vlink{aspect-ratio:auto}
 .lock{display:grid;place-content:center;justify-items:center;gap:.6em;color:#e6edf3;text-align:center}.lock .row{display:flex;gap:.5em}.lock input{font:inherit;font-size:1.2em;width:8em;padding:.4em .6em;border-radius:10px;border:2px solid #3a4658;background:#0f141c;color:#fff;text-align:center;letter-spacing:.2em}.lock button{font:inherit;padding:.4em 1em;border-radius:10px;border:0;background:var(--yel);color:#1d2633;font-weight:700;cursor:pointer}.lock small{color:#ffb4a8;min-height:1.2em}
@@ -561,7 +576,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in">
     <h2>Početni kod u OneCompileru</h2>
     <p>Učenici dobivaju ovaj kod na početku bloka vježbi i dopunjuju ga u Kiosk načinu – uz svoj papir.</p>
-    <div id="ocbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div>
+    <div id="ocbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">▶ Run</button><button type="button" class="ocv on" data-v="code">Kod</button><button type="button" class="ocv" data-v="out">Izlaz</button></div><div class="ocwin"><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div></div>
     <p class="foot"><a class="link" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener">onecompiler.com/cpp/42xtan7sk</a></p>
   </div>
 </section>
@@ -643,12 +658,12 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in">
     <h2>Rješenje u OneCompileru</h2>
     <p>Level 30, IV 15/15/15 – pritisnite <b>Run</b>: CP 804 / 2476, HP 92 / 147, šteta 3 / 19 → Charizard pobjeđuje s 132 HP.</p>
-    <div id="solbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><form class="oc lock ia" id="solform" autocomplete="off">
+    <div id="solbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">▶ Run</button><button type="button" class="ocv on" data-v="code">Kod</button><button type="button" class="ocv" data-v="out">Izlaz</button></div><div class="ocwin"><form class="oc lock ia" id="solform" autocomplete="off">
       <b>🔒 Rješenje je zaključano</b>
       <label for="solpin">Upišite PIN</label>
       <div class="row"><input type="password" id="solpin" inputmode="numeric" autocomplete="off"><button type="submit">Otključaj</button></div>
       <small id="solmsg"></small>
-    </form></div>
+    </form></div></div>
     <p class="foot">Provjera: <a class="link" href="https://pvpoke.com/battle/10000/pikachu-30-15-15-15-4-4-1-0/charizard-30-15-15-15-4-4-1-0/00/1-0-0/3-0-0/" target="_blank" rel="noopener">ista borba na pvpoke.com</a> (Quick Attack 3, Fire Spin 19; pvpoke koristi i napunjene napade)</p>
   </div>
 </section>
@@ -767,7 +782,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 const $=id=>document.getElementById(id);
 const deck=$('deck'),N=deck.children.length;
 let cur=0,lock=0;
-function show(i){$('num').textContent=(i+1)+' / '+N;const w=((i+.5)/N*100)+'%';$('bar').style.width=w;$('knob').style.left=w;$('track').setAttribute('aria-valuenow',i+1)}
+function show(i){$('num').textContent=(i+1)+' / '+N;const w=((i+.5)/N*100)+'%';$('bar').style.width=w;$('knob').style.left=w;$('track').setAttribute('aria-valuenow',i+1);deck.classList.toggle('noswipe',!!deck.children[i].querySelector('#ocbox,#solbox'))}
 function go(i,smooth=true){
   i=Math.max(0,Math.min(N-1,i));cur=i;lock=Date.now()+900;
   deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
@@ -815,6 +830,24 @@ document.addEventListener('keydown',e=>{
   else if(k==='f'||k==='F')fs();
 });
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+/* OneCompiler na uskom zaslonu: vlastiti Run i prebacivanje Kod / Izlaz (iframe je širi od okvira) */
+const ocBoxes=[$('ocbox'),$('solbox')];
+const ocView=(box,v)=>{box.classList.toggle('ocout',v==='out');box.querySelectorAll('.ocv').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+const ocFit=()=>ocBoxes.forEach(box=>{const w=box.querySelector('.ocwin').clientWidth;box.style.setProperty('--ocw',w+'px');box.classList.toggle('ocnarrow',w<640)});
+ocBoxes.forEach(box=>{
+  box.querySelectorAll('.ocv').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ocView(box,b.dataset.v)}));
+  box.querySelector('.ocrun').addEventListener('click',e=>{e.stopPropagation();
+    const f=box.querySelector('iframe');if(!f)return;
+    f.contentWindow.postMessage({eventType:'triggerRun'},'*');ocView(box,'out')});
+});
+ocFit();addEventListener('resize',ocFit);document.addEventListener('fullscreenchange',()=>setTimeout(ocFit,50));
+/* Na slajdovima s OneCompilerom swipe radi samo izvan okvira koda */
+{
+  let sx=0,sy=0,on=false;
+  document.addEventListener('touchstart',e=>{on=deck.classList.contains('noswipe')&&!e.target.closest('.track,input,textarea,.ocmax');if(on){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',e=>{if(!on)return;on=false;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+}
 /* OneCompiler na cijelom zaslonu; ako preglednik ne dopušta fullscreen, okvir se raširi preko cijelog prozora */
 const ocLabel=()=>document.querySelectorAll('.ocfs').forEach(b=>{const x=b.parentElement;
   b.textContent=(document.fullscreenElement===x||x.classList.contains('ocmax'))?'✕ Izađi':'⛶ Cijeli zaslon'});
@@ -822,13 +855,13 @@ document.querySelectorAll('.ocfs').forEach(b=>{
   const box=b.parentElement;
   b.addEventListener('click',async e=>{e.stopPropagation();
     if(document.fullscreenElement===box){document.exitFullscreen();return}
-    if(box.classList.contains('ocmax')){box.classList.remove('ocmax');ocLabel();return}
-    const max=()=>{if(document.fullscreenElement!==box){box.classList.add('ocmax');ocLabel()}};
+    if(box.classList.contains('ocmax')){box.classList.remove('ocmax');ocLabel();ocFit();return}
+    const max=()=>{if(document.fullscreenElement!==box){box.classList.add('ocmax');ocLabel();ocFit()}};
     try{const t=setTimeout(max,500);box.requestFullscreen().then(()=>clearTimeout(t),()=>{clearTimeout(t);max()})}catch(err){max()}
   });
 });
 document.addEventListener('fullscreenchange',ocLabel);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.ocmax');if(m){m.classList.remove('ocmax');ocLabel()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.ocmax');if(m){m.classList.remove('ocmax');ocLabel();ocFit()}}});
 function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 $('fs').onclick=fs;
 const m=/^#s(\d+)$/.exec(location.hash);
@@ -859,7 +892,7 @@ if(/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
   f.allowFullscreen=true;f.loading='lazy';
   $('vid').querySelector('.vlink').replaceWith(f);
   const o=document.createElement('iframe');
-  o.src='https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark';
+  o.src='https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark&listenToEvents=true';
   o.title='Početni kod – OneCompiler (C++)';o.className='oc';o.loading='lazy';
   $('ocbox').querySelector('.vlink').replaceWith(o);
 }
