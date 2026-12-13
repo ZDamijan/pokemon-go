@@ -134,6 +134,7 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .ocnarrow:not(:has(iframe)) .ocbar{display:none}
 .ocnarrow:not(:has(iframe)) .ocwin{border-radius:14px}
 .deck.noswipe{overflow-x:hidden}
+.base{margin:.2em 0 .9em;max-width:30em}.base td:not(:first-child),.base th:not(:first-child){text-align:right}.base tr.on td{background:color-mix(in srgb,var(--yel) 28%,transparent);font-weight:700}
 .octools{position:absolute;right:.6em;bottom:.6em;z-index:2;display:flex;gap:6px}
 #ocbox:not(:has(iframe,pre)) .occopy,#solbox:not(:has(iframe,pre)) .occopy{display:none}
 .occopy,.ocfs{font:inherit;font-size:.75em;font-weight:700;padding:.35em .8em;border:0;border-radius:8px;background:rgba(255,203,5,.92);color:#1d2633;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -544,6 +545,13 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
     <div>
       <h2>CP i HP – isprobajte</h2>
       <p class="mute">attack = (base + iv) × CPM<br>CP = max(⌊attack × √(defense × stamina) / 10⌋, 10)<br>HP = ⌊stamina⌋</p>
+      <table class="grade base" id="cpB">
+        <thead><tr><th>Bazne vrijednosti</th><th>attack</th><th>defense</th><th>stamina</th></tr></thead>
+        <tbody>
+          <tr data-p="Pikachu"><td>Pikachu</td><td>112</td><td>96</td><td>111</td></tr>
+          <tr data-p="Charizard"><td>Charizard</td><td>223</td><td>173</td><td>186</td></tr>
+        </tbody>
+      </table>
       <p>Pikachu, level 30, IV 15/15/15 → <b>CP 804, HP 92</b>.<br>Charizard, isto → <b>CP 2476, HP 147</b>.</p>
     </div>
     <div class="ia" id="cpw">
@@ -793,7 +801,10 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 const $=id=>document.getElementById(id);
 const deck=$('deck'),N=deck.children.length;
 let cur=0,lock=0;
-function show(i){$('num').textContent=(i+1)+' / '+N;const w=((i+.5)/N*100)+'%';$('bar').style.width=w;$('knob').style.left=w;$('track').setAttribute('aria-valuenow',i+1);deck.classList.toggle('noswipe',!!deck.children[i].querySelector('#ocbox,#solbox'))}
+function show(i){$('num').textContent=(i+1)+' / '+N;const w=((i+.5)/N*100)+'%';$('bar').style.width=w;$('knob').style.left=w;$('track').setAttribute('aria-valuenow',i+1);ocSwipe(i)}
+/* overflow-x:hidden prekida glatki prijelaz – na slajd s OneCompilerom uključuje se tek kad prijelaz završi */
+let swT=0;function ocSwipe(i){clearTimeout(swT);deck.classList.remove('noswipe');if(!deck.children[i].querySelector('#ocbox,#solbox'))return;
+  const arm=()=>{if(cur!==i)return;if(Math.abs(deck.scrollLeft-deck.children[i].offsetLeft)>2){swT=setTimeout(arm,150);return}deck.classList.add('noswipe')};swT=setTimeout(arm,450)}
 function go(i,smooth=true){
   i=Math.max(0,Math.min(N-1,i));cur=i;lock=Date.now()+900;
   deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
@@ -922,6 +933,7 @@ function calc(){
   const a=(b[0]+iv[0])*c,d=(b[1]+iv[1])*c,s=(b[2]+iv[2])*c;
   $('rA').textContent=nf(a,2);$('rD').textContent=nf(d,2);$('rS').textContent=nf(s,2);$('rM').textContent=nf(c,4);
   $('rCP').textContent=Math.max(Math.floor(a*Math.sqrt(d*s)/10),10);$('rHP').textContent=Math.floor(s);
+  $('cpB').querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('on',r.dataset.p===pk));
 }
 $('cpw').addEventListener('input',calc);
 $('cpP').querySelectorAll('button').forEach(b=>b.onclick=()=>{pk=b.dataset.p;$('cpP').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
@@ -935,7 +947,7 @@ if(/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
   f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
   f.allowFullscreen=true;f.loading='lazy';
   $('vid').querySelector('.vlink').replaceWith(f);
-  const o=ocMake('https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark','Početni kod – OneCompiler (C++)');o.loading='lazy';
+  const o=ocMake('https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark','Početni kod – OneCompiler (C++)');
   $('ocbox').querySelector('.vlink').replaceWith(o);ocFit();
 }
 
