@@ -123,7 +123,8 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .ocbar .on{background:var(--yel);color:#1d2633}
 .ocwin{overflow:hidden;border-radius:14px}
 .ocnarrow .ocbar{display:flex}
-.ocnarrow .ocwin{border-radius:0 0 14px 14px}
+.ocnarrow .ocwin{border-radius:0 0 14px 14px;height:min(54dvh,720px)}
+.ocnarrow .ocwin iframe.oc{height:calc(100% + 26px)}
 .ocnarrow .ocwin .oc{width:calc((100% + var(--ocsb)) / .62);max-width:none;border-radius:0;transform:translateX(calc(-1 * var(--ocsb)))}
 #ocbox,#solbox{--ocsb:42px}
 .ocnarrow:has(iframe) .ocfs{top:6px;bottom:auto;right:6px;font-size:14px;padding:.45em .9em;box-shadow:none}
@@ -139,6 +140,8 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 #ocbox:fullscreen,#solbox:fullscreen,.ocmax{display:flex;flex-direction:column}
 #ocbox:fullscreen .ocwin,#solbox:fullscreen .ocwin,.ocmax .ocwin{flex:1;border-radius:0}
 #ocbox:fullscreen .oc,#solbox:fullscreen .oc,.ocmax .oc{height:100%;border-radius:0}
+#ocbox:fullscreen.ocnarrow .ocwin,#solbox:fullscreen.ocnarrow .ocwin,.ocmax.ocnarrow .ocwin{height:auto}
+#ocbox:fullscreen.ocnarrow iframe.oc,#solbox:fullscreen.ocnarrow iframe.oc,.ocmax.ocnarrow iframe.oc{height:calc(100% + 26px)}
 .oc.vlink{aspect-ratio:auto}
 .lock{display:grid;place-content:center;justify-items:center;gap:.6em;color:#e6edf3;text-align:center}.lock .row{display:flex;gap:.5em}.lock input{font:inherit;font-size:1.2em;width:8em;padding:.4em .6em;border-radius:10px;border:2px solid #3a4658;background:#0f141c;color:#fff;text-align:center;letter-spacing:.2em}.lock button{font:inherit;padding:.4em 1em;border-radius:10px;border:0;background:var(--yel);color:#1d2633;font-weight:700;cursor:pointer}.lock small{color:#ffb4a8;min-height:1.2em}
 .solpre{margin:0;overflow:auto;padding:1em;color:#e6edf3;font-size:clamp(11px,.9vw,15px);line-height:1.45;white-space:pre}
@@ -835,7 +838,19 @@ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 /* OneCompiler na uskom zaslonu: vlastiti Run i prebacivanje Kod / Izlaz (iframe je širi od okvira) */
 const ocBoxes=[$('ocbox'),$('solbox')];
 const ocView=(box,v)=>{box.classList.toggle('ocout',v==='out');box.querySelectorAll('.ocv').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
-const ocFit=()=>{ocBoxes.forEach(box=>{const w=box.querySelector('.ocwin').clientWidth;box.style.setProperty('--ocw',w+'px');box.classList.toggle('ocnarrow',w<640)});ocLabel()};
+const ocNarrow=box=>box.querySelector('.ocwin').clientWidth<640;
+/* Na mobitelu: bez OneCompilerovog Run i izbora jezika; promjene koda pamte se (codeChangeEvent) */
+const ocUrl=(base,narrow)=>base+'&listenToEvents=true&codeChangeEvent=true&hideLanguageSelection=true'+(narrow?'&hideRun=true':'');
+function ocMake(base,title,files){
+  const f=document.createElement('iframe');f.className='oc';f.title=title;f.dataset.base=base;f._files=files||null;
+  const send=()=>{if(f._files)f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:f._files},'*')};
+  f.addEventListener('load',()=>{send();setTimeout(send,1500);setTimeout(send,4000)});
+  return f;
+}
+addEventListener('message',e=>{if(!e.data||!e.data.files)return;
+  document.querySelectorAll('#ocbox iframe,#solbox iframe').forEach(f=>{if(e.source===f.contentWindow)f._files=e.data.files})});
+const ocFit=()=>{ocBoxes.forEach(box=>{const w=box.querySelector('.ocwin').clientWidth,n=w<640;box.style.setProperty('--ocw',w+'px');box.classList.toggle('ocnarrow',n);
+  const f=box.querySelector('iframe');if(f&&f.dataset.narrow!==String(n)){f.dataset.narrow=n;f.src=ocUrl(f.dataset.base,n)}});ocLabel()};
 ocBoxes.forEach(box=>{
   box.querySelectorAll('.ocv').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ocView(box,b.dataset.v)}));
   box.querySelector('.ocrun').addEventListener('click',e=>{e.stopPropagation();
@@ -894,9 +909,7 @@ if(/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
   f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
   f.allowFullscreen=true;f.loading='lazy';
   $('vid').querySelector('.vlink').replaceWith(f);
-  const o=document.createElement('iframe');
-  o.src='https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark&listenToEvents=true';
-  o.title='Početni kod – OneCompiler (C++)';o.className='oc';o.loading='lazy';
+  const o=ocMake('https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark','Početni kod – OneCompiler (C++)');o.loading='lazy';
   $('ocbox').querySelector('.vlink').replaceWith(o);ocFit();
 }
 
@@ -905,11 +918,7 @@ function showSolution(code){
   if(!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
     const pre=document.createElement('pre');pre.className='oc solpre';pre.textContent=code;$('solform').replaceWith(pre);return;
   }
-  const f=document.createElement('iframe');
-  f.src='https://onecompiler.com/embed/cpp?listenToEvents=true&hideNew=true&hideNewFileOption=true&hideTitle=true&theme=dark';
-  f.title='Rješenje – OneCompiler (C++)';f.className='oc';
-  const send=()=>f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:[{name:'Main.cpp',content:code}]},'*');
-  f.addEventListener('load',()=>{send();setTimeout(send,1500);setTimeout(send,4000)});
+  const f=ocMake('https://onecompiler.com/embed/cpp?hideNew=true&hideNewFileOption=true&hideTitle=true&theme=dark','Rješenje – OneCompiler (C++)',[{name:'Main.cpp',content:code}]);
   $('solform').replaceWith(f);ocFit();
 }
 $('solform').addEventListener('submit',async e=>{
