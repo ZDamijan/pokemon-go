@@ -137,7 +137,10 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .octools{position:absolute;right:.6em;bottom:.6em;z-index:2;display:flex;gap:6px}
 #ocbox:not(:has(iframe,pre)) .occopy,#solbox:not(:has(iframe,pre)) .occopy{display:none}
 .occopy,.ocfs{font:inherit;font-size:.75em;font-weight:700;padding:.35em .8em;border:0;border-radius:8px;background:rgba(255,203,5,.92);color:#1d2633;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.ocfs:hover,.occopy:hover{background:var(--yel)}
+.ocfs:hover{background:var(--yel)}
+.octools .occopy{background:#2b3542;color:#e6edf3;transition:background .2s,color .2s}
+.octools .occopy:hover{background:#3a4658}
+.octools .occopy.done{background:var(--yel);color:#1d2633}
 #ocbox:fullscreen,#solbox:fullscreen,.ocmax{background:#0f141c;padding:0}
 .ocmax{position:fixed!important;inset:0;z-index:1000}
 #ocbox:fullscreen,#solbox:fullscreen,.ocmax{display:flex;flex-direction:column}
@@ -889,8 +892,8 @@ document.querySelectorAll('.occopy').forEach(b=>b.addEventListener('click',async
     const t=document.createElement('textarea');t.value=code;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();
     try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
   const small=box.classList.contains('ocnarrow')&&f;
-  b.dataset.busy=1;b.textContent=ok?(small?'✓':'✓ Kopirano'):(small?'!':'Nije uspjelo');
-  setTimeout(()=>{delete b.dataset.busy;ocLabel()},1500);
+  b.dataset.busy=1;b.classList.add('done');b.textContent=ok?(small?'✓':'✓ Kopirano'):(small?'!':'Nije uspjelo');
+  setTimeout(()=>{delete b.dataset.busy;b.classList.remove('done');ocLabel()},1500);
 }));
 document.querySelectorAll('.ocfs').forEach(b=>{
   const box=b.closest('#ocbox,#solbox');
