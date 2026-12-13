@@ -127,14 +127,17 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .ocnarrow .ocwin iframe.oc{height:calc(100% + 26px)}
 .ocnarrow .ocwin .oc{width:calc((100% + var(--ocsb)) / .62);max-width:none;border-radius:0;transform:translateX(calc(-1 * var(--ocsb)))}
 #ocbox,#solbox{--ocsb:42px}
-.ocnarrow:has(iframe) .ocfs{top:6px;bottom:auto;right:6px;font-size:14px;padding:.45em .9em;box-shadow:none}
+.ocnarrow:has(iframe) .octools{top:6px;bottom:auto;right:6px}
+.ocnarrow:has(iframe) .octools button{font-size:14px;padding:.45em .9em;box-shadow:none}
 .ocnarrow.ocout .ocwin .oc{width:calc(100% / .39);transform:translateX(calc(-100% + var(--ocw)))}
 .ocnarrow .ocwin .oc.lock,.ocnarrow .ocwin pre.oc{width:100%;transform:none}
 .ocnarrow:not(:has(iframe)) .ocbar{display:none}
 .ocnarrow:not(:has(iframe)) .ocwin{border-radius:14px}
 .deck.noswipe{overflow-x:hidden}
-.ocfs{position:absolute;right:.6em;bottom:.6em;z-index:2;font:inherit;font-size:.75em;font-weight:700;padding:.35em .8em;border:0;border-radius:8px;background:rgba(255,203,5,.92);color:#1d2633;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.ocfs:hover{background:var(--yel)}
+.octools{position:absolute;right:.6em;bottom:.6em;z-index:2;display:flex;gap:6px}
+#ocbox:not(:has(iframe,pre)) .occopy,#solbox:not(:has(iframe,pre)) .occopy{display:none}
+.occopy,.ocfs{font:inherit;font-size:.75em;font-weight:700;padding:.35em .8em;border:0;border-radius:8px;background:rgba(255,203,5,.92);color:#1d2633;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ocfs:hover,.occopy:hover{background:var(--yel)}
 #ocbox:fullscreen,#solbox:fullscreen,.ocmax{background:#0f141c;padding:0}
 .ocmax{position:fixed!important;inset:0;z-index:1000}
 #ocbox:fullscreen,#solbox:fullscreen,.ocmax{display:flex;flex-direction:column}
@@ -195,7 +198,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
       <span class="tag">ŽSV nastavnika informatike · Velika Gorica · srijeda, 18:00</span>
       <h1>Uhvati ih sve: PokemonGO – OOP i obrnuta učionica u doba UI-ja</h1>
       <p class="who"><b>Zlatko Damijanić, mag. inf. et math.</b>nastavnik mentor stručno-teorijske nastave iz područja programiranja</p>
-      <p class="foot">zlatko.damijanic@sole.hr</p>
+      <p class="foot">zlatko.damijanic@skole.hr</p>
     </div>
     <div class="logo">
       <img src="img/logo.jpg" alt="Logotip igre Pokémon GO">
@@ -581,7 +584,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in">
     <h2>Početni kod u OneCompileru</h2>
     <p>Učenici dobivaju ovaj kod na početku bloka vježbi i dopunjuju ga u Kiosk načinu – uz svoj papir.</p>
-    <div id="ocbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div></div>
+    <div id="ocbox"><div class="octools"><button type="button" class="occopy" title="Kopiraj kod">⧉ Kopiraj</button><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button></div><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div></div>
     <p class="foot"><a class="link" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener">onecompiler.com/cpp/42xtan7sk</a></p>
   </div>
 </section>
@@ -663,7 +666,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in">
     <h2>Rješenje u OneCompileru</h2>
     <p>Level 30, IV 15/15/15 – pritisnite <b>Run</b>: CP 804 / 2476, HP 92 / 147, šteta 3 / 19 → Charizard pobjeđuje s 132 HP.</p>
-    <div id="solbox"><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><form class="oc lock ia" id="solform" autocomplete="off">
+    <div id="solbox"><div class="octools"><button type="button" class="occopy" title="Kopiraj kod">⧉ Kopiraj</button><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button></div><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><form class="oc lock ia" id="solform" autocomplete="off">
       <b>🔒 Rješenje je zaključano</b>
       <label for="solpin">Upišite PIN</label>
       <div class="row"><input type="password" id="solpin" inputmode="numeric" autocomplete="off"><button type="submit">Otključaj</button></div>
@@ -843,14 +846,20 @@ const ocNarrow=box=>box.querySelector('.ocwin').clientWidth<640;
 const ocUrl=(base,narrow)=>base+'&listenToEvents=true&codeChangeEvent=true&hideLanguageSelection=true'+(narrow?'&hideRun=true':'');
 function ocMake(base,title,files){
   const f=document.createElement('iframe');f.className='oc';f.title=title;f.dataset.base=base;f._files=files||null;
-  const send=()=>{if(f._files)f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:f._files},'*')};
+  const send=()=>{if(f._files){f._files=ocPad(f._files,f.dataset.narrow==='true');f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:f._files},'*')}};
   f.addEventListener('load',()=>{send();setTimeout(send,1500);setTimeout(send,4000)});
   return f;
 }
-addEventListener('message',e=>{if(!e.data||!e.data.files)return;
-  document.querySelectorAll('#ocbox iframe,#solbox iframe').forEach(f=>{if(e.source===f.contentWindow)f._files=e.data.files})});
+/* Na mobitelu 30 praznih redaka na kraju koda – da tipkovnica ne prekrije kod koji se piše */
+const OCPAD=30;
+const ocPad=(files,narrow)=>files.map(x=>({...x,content:x.content.replace(/\n+$/,'')+'\n'+(narrow?'\n'.repeat(OCPAD):'')}));
+addEventListener('message',e=>{const d=e.data;if(!d||!Array.isArray(d.files)||!d.files.length)return;
+  document.querySelectorAll('#ocbox iframe,#solbox iframe').forEach(f=>{if(e.source!==f.contentWindow)return;
+    f._files=d.files;
+    if(f.dataset.narrow==='true'&&!f._padded&&!/\n{30}$/.test(d.files[0].content||'')){f._padded=true;f._files=ocPad(d.files,true);
+      f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:f._files},'*')}})});
 const ocFit=()=>{ocBoxes.forEach(box=>{const w=box.querySelector('.ocwin').clientWidth,n=w<640;box.style.setProperty('--ocw',w+'px');box.classList.toggle('ocnarrow',n);
-  const f=box.querySelector('iframe');if(f&&f.dataset.narrow!==String(n)){f.dataset.narrow=n;f.src=ocUrl(f.dataset.base,n)}});ocLabel()};
+  const f=box.querySelector('iframe');if(f&&f.dataset.narrow!==String(n)){f.dataset.narrow=n;f._padded=false;f.src=ocUrl(f.dataset.base,n)}});ocLabel()};
 ocBoxes.forEach(box=>{
   box.querySelectorAll('.ocv').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ocView(box,b.dataset.v)}));
   box.querySelector('.ocrun').addEventListener('click',e=>{e.stopPropagation();
@@ -866,11 +875,25 @@ ocFit();addEventListener('resize',ocFit);document.addEventListener('fullscreench
     if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
 }
 /* OneCompiler na cijelom zaslonu; ako preglednik ne dopušta fullscreen, okvir se raširi preko cijelog prozora */
-function ocLabel(){document.querySelectorAll('.ocfs').forEach(b=>{const x=b.parentElement,on=document.fullscreenElement===x||x.classList.contains('ocmax');
+function ocLabel(){document.querySelectorAll('.ocfs').forEach(b=>{const x=b.closest('#ocbox,#solbox'),on=document.fullscreenElement===x||x.classList.contains('ocmax');
   const small=x.classList.contains('ocnarrow')&&x.querySelector('iframe');
-  b.textContent=on?(small?'✕':'✕ Izađi'):(small?'⛶':'⛶ Cijeli zaslon')})}
+  b.textContent=on?(small?'✕':'✕ Izađi'):(small?'⛶':'⛶ Cijeli zaslon');
+  const c=x.querySelector('.occopy');if(!c.dataset.busy)c.textContent=small?'⧉':'⧉ Kopiraj'})}
+/* Kopiranje koda (bez praznih redaka dodanih za mobitel) */
+document.querySelectorAll('.occopy').forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();
+  const box=b.closest('#ocbox,#solbox'),f=box.querySelector('iframe'),pre=box.querySelector('pre');
+  let code=f&&f._files&&f._files[0]?f._files[0].content:(pre?pre.textContent:'');
+  code=code.replace(/\n+$/,'')+'\n';
+  let ok=false;
+  if(code.trim())try{await navigator.clipboard.writeText(code);ok=true}catch(err){
+    const t=document.createElement('textarea');t.value=code;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();
+    try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
+  const small=box.classList.contains('ocnarrow')&&f;
+  b.dataset.busy=1;b.textContent=ok?(small?'✓':'✓ Kopirano'):(small?'!':'Nije uspjelo');
+  setTimeout(()=>{delete b.dataset.busy;ocLabel()},1500);
+}));
 document.querySelectorAll('.ocfs').forEach(b=>{
-  const box=b.parentElement;
+  const box=b.closest('#ocbox,#solbox');
   b.addEventListener('click',async e=>{e.stopPropagation();
     if(document.fullscreenElement===box){document.exitFullscreen();return}
     if(box.classList.contains('ocmax')){box.classList.remove('ocmax');ocLabel();ocFit();return}
