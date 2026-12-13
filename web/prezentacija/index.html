@@ -115,6 +115,10 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .vlink{display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;text-decoration:none;text-align:center;padding:16px}
 .vlink b{width:72px;height:72px;border-radius:50%;background:var(--yel);color:#1d2633;display:grid;place-items:center;font-size:28px}
 .vlink small{color:#cfdbec}
+.oc{width:100%;height:min(54dvh,720px);border:0;border-radius:14px;background:#0f141c;display:block}
+.oc.vlink{aspect-ratio:auto}
+.lock{display:grid;place-content:center;justify-items:center;gap:.6em;color:#e6edf3;text-align:center}.lock .row{display:flex;gap:.5em}.lock input{font:inherit;font-size:1.2em;width:8em;padding:.4em .6em;border-radius:10px;border:2px solid #3a4658;background:#0f141c;color:#fff;text-align:center;letter-spacing:.2em}.lock button{font:inherit;padding:.4em 1em;border-radius:10px;border:0;background:var(--yel);color:#1d2633;font-weight:700;cursor:pointer}.lock small{color:#ffb4a8;min-height:1.2em}
+.solpre{margin:0;overflow:auto;padding:1em;color:#e6edf3;font-size:clamp(11px,.9vw,15px);line-height:1.45;white-space:pre}
 @media(max-width:820px){.vid2{grid-template-columns:minmax(0,1fr)}.vid iframe,.vlink{height:60dvh}}
 .seg .go{background:var(--field);border-color:var(--field);color:#fff;font-weight:700}
 .blog{font-size:.8em;min-height:4.4em}
@@ -130,6 +134,17 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .num{font-size:14px;font-weight:500;color:var(--mute);background:var(--bg);padding:2px 10px;border-radius:99px;min-width:4.5em;text-align:center}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .foot{font-size:.75em;color:var(--mute);margin-top:1em}
+.sim{font-size:clamp(12px,min(1.3vw,2.05dvh),24px)}.sim h2{margin-bottom:.4em}.sim p{max-width:none}.sim .l li{margin:.15em 0}.sim .grade{margin-top:.5em;font-size:.9em}.sim .grade th,.sim .grade td{padding:.2em .5em}
+.grade{width:100%;border-collapse:collapse;font-size:.95em}.grade th,.grade td{padding:.35em .6em;text-align:left;border-bottom:1px solid var(--line)}.grade th{color:var(--mute);font-weight:500}.grade td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.grade tr:last-child td{border-bottom:0}
+.zad{font-size:clamp(13px,min(1.45vw,2.15dvh),26px)}.zad h2{margin-bottom:.3em}
+.zad .zr{padding:.6em 1em;margin-bottom:.7em}.zad .zr p{margin:.15em 0;max-width:none}
+.zl{margin:0;padding:0;list-style:none;counter-reset:z;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:.5em 1.4em;align-content:start}
+.zl li{counter-increment:z;position:relative;padding:.15em 0 .15em 2.4em;line-height:1.4}
+.zl li::before{content:counter(z);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+.zl .pt{float:right;margin-left:.6em;padding:0 .55em;border-radius:99px;background:var(--yel);color:#1d2633;font-weight:700;font-size:.85em}
+.zl small{color:var(--mute)}
+.zad .zf{font-size:.9em;margin-top:.8em;max-width:none}
+@media(max-width:820px){.zl{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
 .f .foot{color:#cfdbec}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -525,6 +540,16 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   </div>
 </section>
 
+<!-- 16c pocetni kod -->
+<section class="s">
+  <div class="in">
+    <h2>Početni kod u OneCompileru</h2>
+    <p>Učenici dobivaju ovaj kod na početku bloka vježbi i dopunjuju ga u Kiosk načinu – uz svoj papir.</p>
+    <div id="ocbox"><a class="vlink oc" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener"><b>▶</b><span>Otvori početni kod u OneCompileru</span><small>onecompiler.com/cpp/42xtan7sk</small></a></div>
+    <p class="foot"><a class="link" href="https://onecompiler.com/cpp/42xtan7sk" target="_blank" rel="noopener">onecompiler.com/cpp/42xtan7sk</a></p>
+  </div>
+</section>
+
 <!-- 17 kod kuce -->
 <section class="s">
   <div class="in g2" style="align-items:start">
@@ -579,21 +604,36 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 
 <!-- 20 zadatak -->
 <section class="s">
-  <div class="in">
+  <div class="in zad">
     <h2>Zadatak</h2>
-    <div class="g2" style="align-items:start">
-      <ul class="l">
-        <li>dvije izvedene klase iz <code>FastMove</code> s konstruktorom (naziv, tip, damage)</li>
-        <li>dvije izvedene klase iz <code>Pokemon</code>: tipovi, bazne i individualne vrijednosti, level, brzi napad</li>
-        <li>enkapsulacija atributa u svim klasama</li>
-      </ul>
-      <ul class="l">
-        <li>metode za izračun CP-a i HP-a</li>
-        <li>dva pokemona u dinamički alociranom polju <code>pokedex</code> (polje pokazivača na <code>Pokemon</code>)</li>
-        <li>ispis svih podataka i efektivne štete brzog napada u oba smjera</li>
-      </ul>
+    <div class="box zr">
+      <p>Za pomoć pogledajte prezentaciju na Classroomu.</p>
+      <p>Radit ćete u <span class="k">OneCompileru u Kiosku</span>, smijete imati <b>jedan papir A4 bez napisanih kodova</b>. Smijete si pomagati, ali mobitele ne smijete koristiti. Svatko od vas mora imati <span class="k">različite pokemone i napade</span>.</p>
     </div>
-    <p class="foot" style="margin-top:1em">Svaki učenik ima različite pokemone i napade.</p>
+    <ol class="zl">
+      <li><span class="pt">5 b</span>Napraviti dvije izvedene klase iz klase <code>FastMove</code> (pr. <code>ThunderShock</code> i <code>FireSpin</code>) i napisati odgovarajući konstruktor koji postavlja naziv, tip napada i damage. <small>(podaci na <a class="link" href="https://pvpoke.com/moves/" target="_blank" rel="noopener">pvpoke.com/moves</a>)</small></li>
+      <li><span class="pt">5 b</span>Napraviti dvije izvedene klase iz klase <code>Pokemon</code> (pr. <code>Pikachu</code> i <code>Charizard</code>) i napisati odgovarajući konstruktor koji postavlja tip pokemona (moguća su dva tipa), bazne vrijednosti za attack, defense i stamina, individualne vrijednosti za attack, defense i stamina, level i brzi napad. <small>(podaci na <a class="link" href="https://pokemon.gameinfo.io/" target="_blank" rel="noopener">pokemon.gameinfo.io</a>)</small></li>
+      <li><span class="pt">5 b</span>Napraviti enkapsulaciju atributa u svim klasama.</li>
+      <li><span class="pt">5 b</span>Dodati metode za izračun CP i HP. <small>(provjera na <a class="link" href="https://pvpoke.com/battle/" target="_blank" rel="noopener">pvpoke.com/battle</a>)</small></li>
+      <li><span class="pt">5 b</span>U programu kreirati dva pokemona i spremiti ih u dinamički alocirano polje <code>pokedex</code> (polje pokazivača na klasu <code>Pokemon</code>).</li>
+      <li><span class="pt">5 b</span>Program treba ispisivati sve podatke pokemona (kao na screenshotu), efektivne vrijednosti brzog napada prvog pokemona na drugoga i obrnuto.</li>
+    </ol>
+    <p class="foot zf">Za provjeru rješenja koristite <a class="link" href="https://pvpoke.com/battle/" target="_blank" rel="noopener">pvpoke.com/battle</a> – nakon što pritisnete žuti gumb <b>Battle</b>, prijeđite mišem preko oznaka na vremenskoj liniji gdje će vam se pokazati efektivna vrijednost brzog i napunjenog napada (kao na slici „PokemonGO.jpg”). · Ukupno <b>30 bodova</b>.</p>
+  </div>
+</section>
+
+<!-- 20b rjesenje -->
+<section class="s">
+  <div class="in">
+    <h2>Rješenje u OneCompileru</h2>
+    <p>Level 30, IV 15/15/15 – pritisnite <b>Run</b>: CP 804 / 2476, HP 92 / 147, šteta 3 / 19 → Charizard pobjeđuje s 132 HP.</p>
+    <div id="solbox"><form class="oc lock ia" id="solform" autocomplete="off">
+      <b>🔒 Rješenje je zaključano</b>
+      <label for="solpin">Upišite PIN</label>
+      <div class="row"><input type="password" id="solpin" inputmode="numeric" autocomplete="off"><button type="submit">Otključaj</button></div>
+      <small id="solmsg"></small>
+    </form></div>
+    <p class="foot">Provjera: <a class="link" href="https://pvpoke.com/battle/10000/pikachu-30-15-15-15-4-4-1-0/charizard-30-15-15-15-4-4-1-0/00/1-0-0/3-0-0/" target="_blank" rel="noopener">ista borba na pvpoke.com</a> (Quick Attack 3, Fire Spin 19; pvpoke koristi i napunjene napade)</p>
   </div>
 </section>
 
@@ -608,6 +648,55 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
         <li>učenik dobiva <span class="k">bilješku</span> s povratnom informacijom i <span class="k">ocjenu</span></li>
       </ul>
     </div>
+    <div class="box">
+      <h3 style="margin:0 0 .4em">Kriterij ocjenjivanja</h3>
+      <table class="grade">
+        <thead><tr><th>Bodovi</th><th>Ocjena</th></tr></thead>
+        <tbody>
+          <tr><td>0 – 14</td><td>nedovoljan (1)</td></tr>
+          <tr><td>15 – 18</td><td>dovoljan (2)</td></tr>
+          <tr><td>19 – 22</td><td>dobar (3)</td></tr>
+          <tr><td>23 – 26</td><td>vrlo dobar (4)</td></tr>
+          <tr><td>27 – 30</td><td>odličan (5)</td></tr>
+        </tbody>
+      </table>
+      <p class="foot" style="margin-top:.6em">6 zadataka × 5 bodova = 30 bodova</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21b napomena simulacija + shadow -->
+<section class="s">
+  <div class="in sim">
+    <h2>Napomena: simulacija je pojednostavljena</h2>
+    <div class="g2" style="align-items:start">
+      <div>
+        <p>U našem programu pokemoni naizmjence napadaju samo brzim napadom. Prava PvP borba složenija je:</p>
+        <ul class="l">
+          <li>napadi se izvršavaju <span class="k">istovremeno</span> (1 turn = 0,5 s)</li>
+          <li>brzi napad ima <span class="k">turns</span> i <span class="k">energy gain</span></li>
+          <li><span class="k">do dva napunjena napada</span> troše energiju (najviše 100)</li>
+          <li><span class="k">do dva štita</span> blokiraju napunjeni napad (šteta 1)</li>
+          <li><span class="k">Shadow</span> pokemon: attack × 1,2, defense × 0,833 (CP i HP isti)</li>
+        </ul>
+        <table class="grade">
+          <thead><tr><th>Napad</th><th>Damage</th><th>Turns</th><th>Energija</th></tr></thead>
+          <tbody>
+            <tr><td>Quick Attack</td><td>5</td><td>2</td><td>+8</td></tr>
+            <tr><td>Fire Spin</td><td>11</td><td>3</td><td>+10</td></tr>
+            <tr><td>Discharge <small class="mute">(napunjeni)</small></td><td>55</td><td>–</td><td>−40</td></tr>
+            <tr><td>Dragon Claw <small class="mute">(napunjeni)</small></td><td>80</td><td>–</td><td>−50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box">
+        <p style="margin:0 0 .2em"><b>Naš program:</b> Charizard pobjeđuje sa <b>132 / 147</b> HP.</p>
+        <p style="margin:.2em 0"><b>pvpoke (bez štitova):</b> Charizard pobjeđuje s <b>82 / 147</b> HP – Pikachu stigne 6 × Quick Attack (3) i jednom Discharge (47).</p>
+        <p style="margin:.2em 0"><b>Shadow Pikachu (L30):</b> Thunder Shock → Charizard 4 → <b>5</b>, Fire Spin → Pikachu 19 → <b>23</b>.</p>
+        <h3 style="margin:.7em 0 .3em">Zadatak: može li Pikachu pobijediti?</h3>
+        <p style="margin:.2em 0">Na <a class="link" href="https://pvpoke.com/battle/10000/pikachu-30-15-15-15-4-4-1-0/charizard-30-15-15-15-4-4-1-0/00/1-0-0/3-0-0/" target="_blank" rel="noopener">pvpoke.com</a> mijenjajte <b>samo Pikachuove podatke</b> tako da uspije pobijediti Charizarda.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -618,11 +707,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
       <h2>Vaš red: uhvatite koncepte!</h2>
       <p>Skenirajte QR kod – kratki kviz i četiri igrice:</p>
       <ul class="l">
-        <li>kviz razumijevanja (10 pitanja)</li>
-        <li>efektivnost tipova</li>
-        <li>izračunaj štetu brzog napada</li>
-        <li>tko pobjeđuje? (5 dvoboja)</li>
-        <li>četiri stupa OOP-a</li>
+        <li><b>Kviz</b> – 10 pitanja o mehanici igre i OOP-u</li>
+        <li><b>Efektivnost tipova</b> – 10 rundi pogađanja koeficijenta</li>
+        <li><b>Izračunaj štetu</b> – rješenje nakon 3 pokušaja, provjera na pvpoke.com</li>
+        <li><b>Tko pobjeđuje?</b> – 5 dvoboja sa stvarnim podacima s pvpoke.com</li>
+        <li><b>Četiri stupa OOP-a</b> – 10 primjera za razvrstati</li>
       </ul>
       <p class="foot"><a class="link" id="qlink" href="#"></a></p>
       <details class="ia" style="color:var(--ink);margin-top:.6em"><summary style="cursor:pointer;font-size:.8em">Promijeni poveznicu za QR kod</summary>
@@ -637,7 +726,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   <div class="in g2">
     <div>
       <h1>Hvala!</h1>
-      <p class="who"><b>zlatko.damijanic@skole.hr</p>
+      <p class="who"><b>zlatko.damijanic@skole.hr</b></p>
     </div>
     <div class="logo"><div class="thumbs"><img class="thumb" src="img/pikachu.jpg" alt="Pikachu"><img class="thumb" src="img/charizard.jpg" alt="Charizard"></div></div>
   </div>
@@ -668,7 +757,7 @@ function go(i,smooth=true){
 }
 deck.addEventListener('scroll',()=>{if(Date.now()<lock)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;show(i)}},{passive:true});
 addEventListener('resize',()=>go(cur,false));
-const skip=e=>e.target.closest('a,button,input,select,label,summary,details,textarea,.ia,pre');
+const skip=e=>e.target.closest('a,button,input,select,label,summary,details,textarea,.ia,pre,iframe,#ocbox,#solbox');
 document.addEventListener('click',e=>{if(skip(e)||getSelection().toString())return;go(cur+1)});
 document.addEventListener('contextmenu',e=>{if(skip(e))return;e.preventDefault();go(cur-1)});
 document.addEventListener('keydown',e=>{
@@ -709,7 +798,40 @@ if(/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
   f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
   f.allowFullscreen=true;f.loading='lazy';
   $('vid').querySelector('.vlink').replaceWith(f);
+  const o=document.createElement('iframe');
+  o.src='https://onecompiler.com/embed/cpp/42xtan7sk?theme=dark';
+  o.title='Početni kod – OneCompiler (C++)';o.className='oc';o.loading='lazy';
+  $('ocbox').querySelector('.vlink').replaceWith(o);
 }
+
+/* Rješenje: šifrirano (AES-256-GCM, ključ iz PIN-a preko PBKDF2-SHA256); otključava se PIN-om, ništa se ne sprema */
+function showSolution(code){
+  if(!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
+    const pre=document.createElement('pre');pre.className='oc solpre';pre.textContent=code;$('solform').replaceWith(pre);return;
+  }
+  const f=document.createElement('iframe');
+  f.src='https://onecompiler.com/embed/cpp?listenToEvents=true&hideNew=true&hideNewFileOption=true&hideTitle=true&theme=dark';
+  f.title='Rješenje – OneCompiler (C++)';f.className='oc';
+  const send=()=>f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:[{name:'Main.cpp',content:code}]},'*');
+  f.addEventListener('load',()=>{send();setTimeout(send,1500);setTimeout(send,4000)});
+  $('solform').replaceWith(f);
+}
+$('solform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pin=$('solpin').value.trim();if(!pin)return;
+  $('solmsg').textContent='Otključavanje…';
+  try{
+    const d=await fetch('rjesenje.enc.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject('nema'));
+    const u=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(d.salt),iterations:d.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(d.iv)},key,u(d.ct));
+    showSolution(new TextDecoder().decode(pt));
+  }catch(err){
+    $('solmsg').textContent=err==='nema'?'Šifrirana datoteka rjesenje.enc.json nije pronađena.':'Pogrešan PIN.';
+    $('solpin').select();
+  }
+});
 
 /* Borba */
 const BF=[{n:'Pikachu',max:92,mv:'Quick Attack',d:3,f:'⌊0,65 · 5 · 92,9 / 137,56 · 1 · 1⌋ + 1'},{n:'Charizard',max:147,mv:'Fire Spin',d:19,f:'⌊0,65 · 11 · 174,145 / 81,2 · 1,2 · 1⌋ + 1'}];
