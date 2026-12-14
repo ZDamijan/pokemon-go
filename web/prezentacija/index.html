@@ -101,8 +101,15 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .hpc b{display:flex;justify-content:space-between}
 .hp{height:12px;border-radius:9px;background:#d5dbe3;overflow:hidden;margin-top:4px}
 .hp i{display:block;height:100%;width:100%;background:#3d9b6a;transition:width .5s,background .5s}
-.fig.atk.l img{transform:translateX(40px) scale(1.08)}
-.fig.atk.r img{transform:scaleX(-1) translateX(40px) scale(1.08)}
+#arena .fig img{cursor:pointer}
+#arena .fig:not(.ko) img:hover,#arena .fig img:focus-visible{box-shadow:0 0 0 5px var(--yel),0 10px 24px rgba(20,30,50,.3);outline:none}
+.fig.ready img{animation:rdy 1.6s ease-in-out infinite}
+@keyframes rdy{50%{box-shadow:0 0 0 7px rgba(242,193,78,.75),0 10px 24px rgba(20,30,50,.3)}}
+.fx{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.fire{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 40% 40%,#fff6c2 0 18%,#ffc34d 38%,#f2711c 62%,rgba(214,55,30,0) 72%);filter:drop-shadow(0 0 8px #ff8a2a)}
+.ring{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:10px solid #ff8a2a;box-shadow:0 0 24px #ffb347,inset 0 0 24px #ff6a1a}
+.trail{height:16px;margin-top:-8px;border-radius:9px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95));filter:blur(1px);transform-origin:left center}
+.spark{width:110px;height:110px;margin:-55px 0 0 -55px;background:radial-gradient(circle,#fff 0 20%,rgba(255,236,150,.9) 35%,rgba(255,236,150,0) 65%)}
 .fig.hit img{filter:brightness(1.8);animation:shk .35s}
 .fig.ko img{filter:grayscale(1) opacity(.5);transform:rotate(-12deg)}
 .fig.r.ko img{transform:scaleX(-1) rotate(-12deg)}
@@ -116,7 +123,7 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .vlink b{width:72px;height:72px;border-radius:50%;background:var(--yel);color:#1d2633;display:grid;place-items:center;font-size:28px}
 .vlink small{color:#cfdbec}
 .oc{width:100%;height:min(54dvh,720px);border:0;border-radius:14px;background:#0f141c;display:block}
-#ocbox,#solbox{position:relative}
+#ocbox,#solbox,#simbox{position:relative}
 .ocbar{display:none;gap:6px;padding:6px;background:#1b222c;border-radius:14px 14px 0 0}
 .ocbar button{font:inherit;font-size:14px;font-weight:700;padding:.45em .9em;border-radius:8px;border:0;cursor:pointer;background:#2b3542;color:#e6edf3}
 .ocbar .ocrun{background:#e5484d;color:#fff}
@@ -126,7 +133,7 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .ocnarrow .ocwin{border-radius:0 0 14px 14px;height:min(54dvh,720px)}
 .ocnarrow .ocwin iframe.oc{height:calc(100% + 26px)}
 .ocnarrow .ocwin .oc{width:calc((100% + var(--ocsb)) / .62);max-width:none;border-radius:0;transform:translateX(calc(-1 * var(--ocsb)))}
-#ocbox,#solbox{--ocsb:42px}
+#ocbox,#solbox,#simbox{--ocsb:42px}
 .ocnarrow:has(iframe) .octools{top:6px;bottom:auto;right:6px}
 .ocnarrow:has(iframe) .octools button{font-size:14px;padding:.45em .9em;box-shadow:none}
 .ocnarrow.ocout .ocwin .oc{width:calc(100% / .39);transform:translateX(calc(-100% + var(--ocw)))}
@@ -136,19 +143,19 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .deck.noswipe{overflow-x:hidden}
 .base{margin:.2em 0 .9em;max-width:30em}.base td:not(:first-child),.base th:not(:first-child){text-align:right}.base tr.on td{background:color-mix(in srgb,var(--yel) 28%,transparent);font-weight:700}
 .octools{position:absolute;right:.6em;bottom:.6em;z-index:2;display:flex;gap:6px}
-#ocbox:not(:has(iframe,pre)) .occopy,#solbox:not(:has(iframe,pre)) .occopy{display:none}
+#ocbox:not(:has(iframe,pre)) .occopy,#solbox:not(:has(iframe,pre)) .occopy,#simbox:not(:has(iframe,pre)) .occopy{display:none}
 .occopy,.ocfs{font:inherit;font-size:.75em;font-weight:700;padding:.35em .8em;border:0;border-radius:8px;background:rgba(255,203,5,.92);color:#1d2633;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .ocfs:hover{background:var(--yel)}
 .octools .occopy{background:#2b3542;color:#e6edf3;transition:background .2s,color .2s}
 .octools .occopy:hover{background:#3a4658}
 .octools .occopy.done{background:var(--yel);color:#1d2633}
-#ocbox:fullscreen,#solbox:fullscreen,.ocmax{background:#0f141c;padding:0}
+#ocbox:fullscreen,#solbox:fullscreen,#simbox:fullscreen,.ocmax{background:#0f141c;padding:0}
 .ocmax{position:fixed!important;inset:0;z-index:1000}
-#ocbox:fullscreen,#solbox:fullscreen,.ocmax{display:flex;flex-direction:column}
-#ocbox:fullscreen .ocwin,#solbox:fullscreen .ocwin,.ocmax .ocwin{flex:1;border-radius:0}
-#ocbox:fullscreen .oc,#solbox:fullscreen .oc,.ocmax .oc{height:100%;border-radius:0}
-#ocbox:fullscreen.ocnarrow .ocwin,#solbox:fullscreen.ocnarrow .ocwin,.ocmax.ocnarrow .ocwin{height:auto}
-#ocbox:fullscreen.ocnarrow iframe.oc,#solbox:fullscreen.ocnarrow iframe.oc,.ocmax.ocnarrow iframe.oc{height:calc(100% + 26px)}
+#ocbox:fullscreen,#solbox:fullscreen,#simbox:fullscreen,.ocmax{display:flex;flex-direction:column}
+#ocbox:fullscreen .ocwin,#solbox:fullscreen .ocwin,#simbox:fullscreen .ocwin,.ocmax .ocwin{flex:1;border-radius:0}
+#ocbox:fullscreen .oc,#solbox:fullscreen .oc,#simbox:fullscreen .oc,.ocmax .oc{height:100%;border-radius:0}
+#ocbox:fullscreen.ocnarrow .ocwin,#solbox:fullscreen.ocnarrow .ocwin,#simbox:fullscreen.ocnarrow .ocwin,.ocmax.ocnarrow .ocwin{height:auto}
+#ocbox:fullscreen.ocnarrow iframe.oc,#solbox:fullscreen.ocnarrow iframe.oc,#simbox:fullscreen.ocnarrow iframe.oc,.ocmax.ocnarrow iframe.oc{height:calc(100% + 26px)}
 .oc.vlink{aspect-ratio:auto}
 .lock{display:grid;place-content:center;justify-items:center;gap:.6em;color:#e6edf3;text-align:center}.lock .row{display:flex;gap:.5em}.lock input{font:inherit;font-size:1.2em;width:8em;padding:.4em .6em;border-radius:10px;border:2px solid #3a4658;background:#0f141c;color:#fff;text-align:center;letter-spacing:.2em}.lock button{font:inherit;padding:.4em 1em;border-radius:10px;border:0;background:var(--yel);color:#1d2633;font-weight:700;cursor:pointer}.lock small{color:#ffb4a8;min-height:1.2em}
 .solpre{margin:0;overflow:auto;padding:1em;color:#e6edf3;font-size:clamp(11px,.9vw,15px);line-height:1.45;white-space:pre}
@@ -157,7 +164,54 @@ img{display:block;max-width:100%;height:auto;border-radius:14px}
 .blog{font-size:.8em;min-height:4.4em}
 .blog div{padding:2px 0}
 .blog div:first-child{font-weight:700}
-@media(prefers-reduced-motion:reduce){.fig img,.pop{animation:none!important;transition:none!important}}
+.zpan{display:flex;flex-direction:column;gap:.35em}
+#zLog{height:4.8em;overflow-y:auto;overscroll-behavior:contain;font-size:.72em;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--bg);scrollbar-width:thin}
+#zLog:focus-visible{outline:3px solid var(--yel)}
+#zLog div+div{border-top:1px dashed var(--line)}
+.zset{border-collapse:collapse;font-size:.68em;width:100%;table-layout:fixed}
+.zset th:first-child{width:26%}
+.zset input[type=number]{font:inherit;width:3.4em;min-height:26px;padding:0 4px;border-radius:7px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ziv{display:inline-flex;gap:3px}
+.zstat td{border-top:1px solid var(--line);padding-top:1px;padding-bottom:1px}
+.zlink{margin:0;font-size:.62em;line-height:1.3}
+.zset th,.zset td{padding:1px 4px;text-align:left;vertical-align:middle}
+.zset td:first-child{white-space:nowrap;font-weight:600}
+.g2.w.zg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.g2.w.zg{grid-template-columns:minmax(0,1fr)}.zset{font-size:.8em}.zset th:first-child{width:22%}.zset td:first-child{white-space:normal}.zset input[type=number],.zset select{min-height:40px;font-size:1.05em}.ziv input[type=number]{width:2.1em;padding:2px 0;text-align:center;-moz-appearance:textfield;appearance:textfield}.ziv input::-webkit-inner-spin-button,.ziv input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.ziv{gap:3px}.zsx{gap:4px 8px}.zsx select{min-width:3.8em}.zsx label input{width:26px;height:26px}.zset th,.zset td{padding:3px 2px}}
+.zset select{width:100%}
+#zs0,#zs1{width:auto}
+.zsx{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.zsx select{flex:none;min-width:3.4em}
+.zsx label input{flex:none;width:22px;height:22px}
+.zsx label{margin:0;line-height:1}
+#zl0,#zl1{width:5.2em}
+.fig.zshd img{box-shadow:0 0 0 5px #7b3fb8,0 0 26px #9b5ae0}
+.zset th{font-weight:700}
+.zset select{font:inherit;min-height:26px;max-width:100%;padding:2px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.zset input{width:22px;height:22px;vertical-align:middle;accent-color:var(--field)}
+.zset label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+#zar .fig img{cursor:pointer}
+#zar .fig:not(.ko) img:hover,#zar .fig img:focus-visible{box-shadow:0 0 0 5px var(--yel),0 10px 24px rgba(20,30,50,.3);outline:none}
+.zen{height:7px;border-radius:9px;background:#d5dbe3;overflow:hidden;margin-top:4px}
+.zen i{display:block;height:100%;width:0;background:#e0a91d;transition:width .3s}
+.zinfo{display:flex;justify-content:space-between;font-size:.85em;margin-top:2px;min-height:1.3em}
+.zcb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:38px;width:100%;max-width:100%}
+.zcb button{--c:#2d4a73;--f:0%;font:inherit;font-size:.68em;white-space:nowrap;font-weight:700;border:2px solid var(--c);border-radius:10px;padding:5px 10px;min-height:36px;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);background:linear-gradient(to right,var(--c) var(--f),rgba(90,101,118,.75) var(--f));transition:background .3s;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.zcb button.t-electric{--c:#c99a00}.zcb button.t-dragon{--c:#6a4bc4}.zcb button.t-fire{--c:#d2561e}
+.zcb button:disabled{cursor:default;box-shadow:none}
+.zcb button.full{animation:zfull 1.2s ease-in-out infinite}
+.zcb button.full:disabled{animation:none}
+@keyframes zfull{50%{box-shadow:0 0 0 4px var(--yel),0 0 16px var(--c)}}
+#zask{position:absolute;left:50%;top:46%;translate:-50% -50%;z-index:4;background:rgba(255,255,255,.96);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(20,30,50,.35);text-align:center;font-size:.8em;width:min(90%,340px)}
+#zask[hidden]{display:none}
+#zask p{margin:0 0 .6em}
+#zask div{display:flex;gap:8px;justify-content:center}
+#zask button{font:inherit;font-weight:700;border:2px solid var(--field);border-radius:10px;min-height:40px;padding:4px 14px;cursor:pointer;background:#fff;color:#1d2633}
+#zask button.yes{background:var(--field);color:#fff}
+.ztn{position:absolute;top:10px;left:50%;translate:-50% 0;background:rgba(255,255,255,.88);border-radius:10px;padding:3px 12px;font-size:.75em;font-weight:700;z-index:2;white-space:nowrap}
+.orb{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--oc) 48%,rgba(0,0,0,0) 72%);filter:drop-shadow(0 0 14px var(--oc))}
+.shld{width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(circle,rgba(255,120,200,.05) 55%,rgba(255,120,200,.45) 70%,rgba(255,255,255,.9) 74%,rgba(255,120,200,0) 78%);box-shadow:0 0 30px rgba(255,110,190,.7)}
+@media(prefers-reduced-motion:reduce){.fig img,.pop{animation:none!important;transition:none!important}.fx{display:none}}
 .ctl{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px clamp(12px,3vw,40px);pointer-events:none}
 .ctl>*{pointer-events:auto}
 .ctl button{font:inherit;font-size:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:.75}
@@ -242,13 +296,14 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
     <div class="g2 w" style="align-items:stretch">
       <div class="ia" style="display:flex;flex-direction:column;gap:.7em">
         <p style="margin:0">Level 30, IV 15/15/15. Svaki pogodak koristi formulu <b>moveDamage</b>: Pikachu nanosi <b>3</b>, Charizard <b>19</b> štete.</p>
-        <div class="seg" style="margin:0"><button class="btn go" id="bPlay" style="padding-left:14px">▶ Pokreni borbu</button><button class="btn" id="bStep" style="padding-left:14px">Jedan napad</button><button class="btn" id="bReset" style="padding-left:14px">Ispočetka</button></div>
-        <div class="blog" id="bLog" aria-live="polite"><div>Pritisnite „Pokreni borbu”.</div></div>
-        <p class="cap" style="margin-top:auto">Pojednostavljeno: naizmjenični brzi napadi, bez napunjenih napada i štitova.</p>
+        <p class="tap" style="margin:0">👆 <b>Kliknite na pokemona na slici</b> i on izvodi svoj brzi napad: Pikachu <b>Quick Attack</b>, Charizard <b>Fire Spin</b>.</p>
+        <div class="seg" style="margin:0"><button class="btn" id="bReset" style="padding-left:14px">Ispočetka</button></div>
+        <div class="blog" id="bLog" aria-live="polite"><div>Kliknite na Pikachua ili Charizarda.</div></div>
+        <p class="cap" style="margin-top:auto">Pojednostavljeno: samo brzi napadi, bez napunjenih napada i štitova.</p>
       </div>
       <div class="arena" id="arena">
-        <div class="fig l" id="f0"><div class="hpc"><b><span>Pikachu</span><span id="h0">92 / 92</span></b><div class="hp"><i id="p0"></i></div></div><img src="img/pikachu.jpg" alt="Pikachu"></div>
-        <div class="fig r" id="f1"><div class="hpc"><b><span>Charizard</span><span id="h1">147 / 147</span></b><div class="hp"><i id="p1"></i></div></div><img src="img/charizard.jpg" alt="Charizard"></div>
+        <div class="fig l" id="f0"><div class="hpc"><b><span>Pikachu</span><span id="h0">92 / 92</span></b><div class="hp"><i id="p0"></i></div></div><img src="img/pikachu.jpg" alt="Pikachu – klik za napad Quick Attack" role="button" tabindex="0" data-i="0"></div>
+        <div class="fig r" id="f1"><div class="hpc"><b><span>Charizard</span><span id="h1">147 / 147</span></b><div class="hp"><i id="p1"></i></div></div><img src="img/charizard.jpg" alt="Charizard – klik za napad Fire Spin" role="button" tabindex="0" data-i="1"></div>
       </div>
     </div>
   </div>
@@ -742,11 +797,61 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
       <div class="box">
         <p style="margin:0 0 .2em"><b>Naš program:</b> Charizard pobjeđuje sa <b>132 / 147</b> HP.</p>
         <p style="margin:.2em 0"><b>pvpoke (bez štitova):</b> Charizard pobjeđuje s <b>82 / 147</b> HP – Pikachu stigne 6 × Quick Attack (3) i jednom Discharge (47).</p>
-        <p style="margin:.2em 0"><b>Shadow Pikachu (L30):</b> Thunder Shock → Charizard 4 → <b>5</b>, Fire Spin → Pikachu 19 → <b>23</b>.</p>
         <h3 style="margin:.7em 0 .3em">Zadatak: može li Pikachu pobijediti?</h3>
         <p style="margin:.2em 0">Na <a class="link" href="https://pvpoke.com/battle/10000/pikachu-30-15-15-15-4-4-1-0/charizard-30-15-15-15-4-4-1-0/00/1-0-0/3-0-0/" target="_blank" rel="noopener">pvpoke.com</a> mijenjajte <b>samo Pikachuove podatke</b> tako da uspije pobijediti Charizarda.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 22c istovremena borba -->
+<section class="s">
+  <div class="in">
+    <h2>Borba po svim pravilima</h2>
+    <div class="g2 w zg" style="align-items:stretch">
+      <div class="ia zpan">
+        <table class="zset">
+          <tr><th></th><th>Pikachu</th><th>Charizard</th></tr>
+          <tr><td>Level</td><td><input type="number" id="zl0" min="1" max="51" step="0.5" value="30" aria-label="Pikachu level"></td><td><input type="number" id="zl1" min="1" max="51" step="0.5" value="30" aria-label="Charizard level"></td></tr>
+          <tr><td>IV (A / O / HP)</td><td><span class="ziv"><input type="number" id="zia0" min="0" max="15" step="1" value="15" aria-label="Pikachu IV napad"><input type="number" id="zid0" min="0" max="15" step="1" value="15" aria-label="Pikachu IV obrana"><input type="number" id="zis0" min="0" max="15" step="1" value="15" aria-label="Pikachu IV HP"></span></td><td><span class="ziv"><input type="number" id="zia1" min="0" max="15" step="1" value="15" aria-label="Charizard IV napad"><input type="number" id="zid1" min="0" max="15" step="1" value="15" aria-label="Charizard IV obrana"><input type="number" id="zis1" min="0" max="15" step="1" value="15" aria-label="Charizard IV HP"></span></td></tr>
+          <tr><td>Brzi napad</td><td><select id="zf_0" aria-label="Pikachu brzi napad"></select></td><td><select id="zf_1" aria-label="Charizard brzi napad"></select></td></tr>
+          <tr><td>1. napunjeni</td><td><select id="zm0" aria-label="Pikachu 1. napunjeni napad"></select></td><td><select id="zm1" aria-label="Charizard 1. napunjeni napad"></select></td></tr>
+          <tr><td>2. napunjeni</td><td><select id="zk0" aria-label="Pikachu 2. napunjeni napad"></select></td><td><select id="zk1" aria-label="Charizard 2. napunjeni napad"></select></td></tr>
+          <tr><td>Štitovi · Shadow</td><td><span class="zsx"><select id="zs0" aria-label="Pikachu štitovi"><option>0</option><option>1</option><option>2</option></select><label><input type="checkbox" id="zx0" aria-label="Shadow Pikachu">Shadow</label></span></td><td><span class="zsx"><select id="zs1" aria-label="Charizard štitovi"><option>0</option><option>1</option><option>2</option></select><label><input type="checkbox" id="zx1" aria-label="Shadow Charizard">Shadow</label></span></td></tr>
+          <tbody class="zstat">
+          <tr><td>Base (A / O / HP)</td><td><span id="zb0"></span></td><td><span id="zb1"></span></td></tr>
+          <tr><td>CP multiplier</td><td><span id="zcm0"></span></td><td><span id="zcm1"></span></td></tr>
+          <tr><td>Napad</td><td><span id="zat0"></span></td><td><span id="zat1"></span></td></tr>
+          <tr><td>Obrana</td><td><span id="zde0"></span></td><td><span id="zde1"></span></td></tr>
+          <tr><td>HP</td><td><span id="zhp0"></span></td><td><span id="zhp1"></span></td></tr>
+          <tr><td>CP</td><td><b id="zcp0"></b></td><td><b id="zcp1"></b></td></tr>
+          </tbody>
+        </table>
+        <div class="seg" style="margin:0"><button class="btn go" id="zGo" style="padding-left:14px">▶ Istovremena borba</button><button class="btn" id="zReset" style="padding-left:14px">Ispočetka</button></div>
+        <div class="blog" id="zLog" aria-live="polite" tabindex="0" role="log" aria-label="Ispis napada (pomicanje kotačićem ili strelicama gore/dolje)"><div>👆 Klik na pokemona = brzi napad, gumb ispod njega = napunjeni napad.</div></div>
+        <p class="zlink" id="zLinkP">pvpoke.com: <a id="zLink" class="link" target="_blank" rel="noopener"></a></p>
+      </div>
+      <div class="arena" id="zar">
+        <div class="ztn" id="zTurn">Potez 0 · 0,0 s</div>
+        <div id="zask" role="dialog" aria-live="assertive" hidden><p id="zaskT"></p><div><button type="button" class="yes" id="zYes">🛡️ Da, štit</button><button type="button" id="zNo">Ne</button></div></div>
+        <div class="fig l" id="zf0"><div class="hpc"><b><span id="zn0">Pikachu</span><span id="zh0">92 / 92</span></b><div class="hp"><i id="zp0"></i></div><div class="zen"><i id="ze0"></i></div><div class="zinfo"><span id="zw0"></span><span id="zq0">⚡ 0</span></div></div><img src="img/pikachu.jpg" alt="Pikachu – klik za brzi napad Quick Attack" role="button" tabindex="0" data-i="0"><div class="zcb" id="zc0"></div></div>
+        <div class="fig r" id="zf1"><div class="hpc"><b><span id="zn1">Charizard</span><span id="zh1">147 / 147</span></b><div class="hp"><i id="zp1"></i></div><div class="zen"><i id="ze1"></i></div><div class="zinfo"><span id="zw1"></span><span id="zq1">⚡ 0</span></div></div><img src="img/charizard.jpg" alt="Charizard – klik za brzi napad Fire Spin" role="button" tabindex="0" data-i="1"><div class="zcb" id="zc1"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22b battle simulator -->
+<section class="s">
+  <div class="in">
+    <h2>Battle simulator u OneCompileru</h2>
+    <div id="simbox"><div class="octools"><button type="button" class="occopy" title="Kopiraj kod">⧉ Kopiraj</button><button type="button" class="ocfs" title="Cijeli zaslon (Esc za izlaz)">⛶ Cijeli zaslon</button></div><div class="ocbar"><button type="button" class="ocrun">Run</button><button type="button" class="ocv on" data-v="code">Code</button><button type="button" class="ocv" data-v="out">Output</button></div><div class="ocwin"><form class="oc lock ia" id="simform" autocomplete="off">
+      <b>🔒 Simulator je zaključan</b>
+      <label for="simpin">Upišite PIN</label>
+      <div class="row"><input type="password" id="simpin" inputmode="numeric" autocomplete="off"><button type="submit">Otključaj</button></div>
+      <small id="simmsg"></small>
+    </form></div></div>
+    <p class="foot">Pravila i strategija kao na pvpoke.com (potezi od 0,5 s, energija, štitovi, Shadow, Wild Charge, level do 51).</p>
   </div>
 </section>
 
@@ -803,7 +908,7 @@ const deck=$('deck'),N=deck.children.length;
 let cur=0,lock=0;
 function show(i){$('num').textContent=(i+1)+' / '+N;const w=((i+.5)/N*100)+'%';$('bar').style.width=w;$('knob').style.left=w;$('track').setAttribute('aria-valuenow',i+1);ocSwipe(i)}
 /* overflow-x:hidden prekida glatki prijelaz – na slajd s OneCompilerom uključuje se tek kad prijelaz završi */
-let swT=0;function ocSwipe(i){clearTimeout(swT);deck.classList.remove('noswipe');if(!deck.children[i].querySelector('#ocbox,#solbox'))return;
+let swT=0;function ocSwipe(i){clearTimeout(swT);deck.classList.remove('noswipe');if(!deck.children[i].querySelector('#ocbox,#solbox,#simbox'))return;
   const arm=()=>{if(cur!==i)return;if(Math.abs(deck.scrollLeft-deck.children[i].offsetLeft)>2){swT=setTimeout(arm,150);return}deck.classList.add('noswipe')};swT=setTimeout(arm,450)}
 function go(i,smooth=true){
   i=Math.max(0,Math.min(N-1,i));cur=i;lock=Date.now()+900;
@@ -813,7 +918,7 @@ function go(i,smooth=true){
 }
 deck.addEventListener('scroll',()=>{if(Date.now()<lock)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;show(i)}},{passive:true});
 addEventListener('resize',()=>go(cur,false));
-const skip=e=>e.target.closest('a,button,input,select,label,summary,details,textarea,.ia,pre,iframe,#ocbox,#solbox,.track,.num');
+const skip=e=>e.target.closest('a,button,input,select,label,summary,details,textarea,.ia,pre,iframe,#ocbox,#solbox,#simbox,.track,.num,#arena,#zar');
 /* Traka: povlačenje točke ili klik na traku */
 {
   const tr=$('track'),tip=$('tip');
@@ -853,7 +958,7 @@ document.addEventListener('keydown',e=>{
 });
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 /* OneCompiler na uskom zaslonu: vlastiti Run i prebacivanje Kod / Izlaz (iframe je širi od okvira) */
-const ocBoxes=[$('ocbox'),$('solbox')];
+const ocBoxes=[$('ocbox'),$('solbox'),$('simbox')];
 const ocView=(box,v)=>{box.classList.toggle('ocout',v==='out');box.querySelectorAll('.ocv').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
 const ocNarrow=box=>box.querySelector('.ocwin').clientWidth<640;
 /* Na mobitelu: bez OneCompilerovog Run i izbora jezika; promjene koda pamte se (codeChangeEvent) */
@@ -868,7 +973,7 @@ function ocMake(base,title,files){
 const OCPAD=30;
 const ocPad=(files,narrow)=>files.map(x=>({...x,content:x.content.replace(/\n+$/,'')+'\n'+(narrow?'\n'.repeat(OCPAD):'')}));
 addEventListener('message',e=>{const d=e.data;if(!d||!Array.isArray(d.files)||!d.files.length)return;
-  document.querySelectorAll('#ocbox iframe,#solbox iframe').forEach(f=>{if(e.source!==f.contentWindow)return;
+  document.querySelectorAll('#ocbox iframe,#solbox iframe,#simbox iframe').forEach(f=>{if(e.source!==f.contentWindow)return;
     f._files=d.files;
     if(f.dataset.narrow==='true'&&!f._padded&&!/\n{30}$/.test(d.files[0].content||'')){f._padded=true;f._files=ocPad(d.files,true);
       f.contentWindow.postMessage({eventType:'populateCode',language:'cpp',files:f._files},'*')}})});
@@ -884,19 +989,19 @@ ocFit();addEventListener('resize',ocFit);document.addEventListener('fullscreench
 /* Na slajdovima s OneCompilerom swipe radi samo izvan okvira koda */
 {
   let sx=0,sy=0,on=false;
-  document.addEventListener('touchstart',e=>{on=deck.classList.contains('noswipe')&&!e.target.closest('.track,input,textarea,.ocmax');if(on){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchstart',e=>{on=deck.classList.contains('noswipe')&&!e.target.closest('.track,input,textarea,.ocmax,#zLog');if(on){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
   document.addEventListener('touchend',e=>{if(!on)return;on=false;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
     if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
 }
 /* OneCompiler na cijelom zaslonu; ako preglednik ne dopušta fullscreen, okvir se raširi preko cijelog prozora */
-function ocLabel(){document.querySelectorAll('.ocfs').forEach(b=>{const x=b.closest('#ocbox,#solbox'),on=document.fullscreenElement===x||x.classList.contains('ocmax');
+function ocLabel(){document.querySelectorAll('.ocfs').forEach(b=>{const x=b.closest('#ocbox,#solbox,#simbox'),on=document.fullscreenElement===x||x.classList.contains('ocmax');
   const small=x.classList.contains('ocnarrow')&&x.querySelector('iframe');
   b.textContent=on?(small?'✕':'✕ Izađi'):(small?'⛶':'⛶ Cijeli zaslon');
   const c=x.querySelector('.occopy');if(!c.dataset.busy)c.textContent=small?'⧉':'⧉ Kopiraj'})}
 /* Kopiranje koda (bez praznih redaka dodanih za mobitel) */
 document.querySelectorAll('.occopy').forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();
-  const box=b.closest('#ocbox,#solbox'),f=box.querySelector('iframe'),pre=box.querySelector('pre');
-  let code=f&&f._files&&f._files[0]?f._files[0].content:(pre?pre.textContent:'');
+  const box=b.closest('#ocbox,#solbox,#simbox'),f=box.querySelector('iframe'),pre=box.querySelector('pre');
+  let code=f&&f._files&&f._files[0]?(f._files.length>1?f._files.map(x=>'// ===== '+x.name+' =====\n'+x.content.replace(/\n+$/,'')).join('\n\n'):f._files[0].content):(pre?pre.textContent:'');
   code=code.replace(/\n+$/,'')+'\n';
   let ok=false;
   if(code.trim())try{await navigator.clipboard.writeText(code);ok=true}catch(err){
@@ -907,7 +1012,7 @@ document.querySelectorAll('.occopy').forEach(b=>b.addEventListener('click',async
   setTimeout(()=>{delete b.dataset.busy;b.classList.remove('done');ocLabel()},1500);
 }));
 document.querySelectorAll('.ocfs').forEach(b=>{
-  const box=b.closest('#ocbox,#solbox');
+  const box=b.closest('#ocbox,#solbox,#simbox');
   b.addEventListener('click',async e=>{e.stopPropagation();
     if(document.fullscreenElement===box){document.exitFullscreen();return}
     if(box.classList.contains('ocmax')){box.classList.remove('ocmax');ocLabel();ocFit();return}
@@ -951,30 +1056,40 @@ if(/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
   $('ocbox').querySelector('.vlink').replaceWith(o);ocFit();
 }
 
-/* Rješenje: šifrirano (AES-256-GCM, ključ iz PIN-a preko PBKDF2-SHA256); otključava se PIN-om, ništa se ne sprema */
-function showSolution(code){
-  if(!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
-    const pre=document.createElement('pre');pre.className='oc solpre';pre.textContent=code;$('solform').replaceWith(pre);return;
-  }
-  const f=ocMake('https://onecompiler.com/embed/cpp?hideNew=true&hideNewFileOption=true&hideTitle=true&theme=dark','Rješenje – OneCompiler (C++)',[{name:'Main.cpp',content:code}]);
-  $('solform').replaceWith(f);ocFit();
+/* Rješenje i simulator: šifrirano (AES-256-GCM, ključ iz PIN-a preko PBKDF2-SHA256); otključava se PIN-om, ništa se ne sprema.
+   Sadržaj je kod jedne datoteke ili JSON {files:[{name,content}]} (više datoteka). */
+const OCNEW='https://onecompiler.com/embed/cpp?hideNew=true&hideNewFileOption=true&hideTitle=true&theme=dark';
+function ocLock(id,file,title){
+  const form=$(id+'form'),pin=$(id+'pin'),msg=$(id+'msg');
+  const show=text=>{
+    let files;try{const j=JSON.parse(text);if(Array.isArray(j.files))files=j.files}catch(e){}
+    if(!files)files=[{name:'Main.cpp',content:text}];
+    if(!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){
+      const pre=document.createElement('pre');pre.className='oc solpre';
+      pre.textContent=files.length>1?files.map(x=>'// ===== '+x.name+' =====\n'+x.content.replace(/\n+$/,'')).join('\n\n'):files[0].content;
+      form.replaceWith(pre);return;
+    }
+    form.replaceWith(ocMake(OCNEW,title,files));ocFit();
+  };
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const p=pin.value.trim();if(!p)return;
+    msg.textContent='Otključavanje…';
+    try{
+      const d=await fetch(file,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject('nema'));
+      const u=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(d.salt),iterations:d.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(d.iv)},key,u(d.ct));
+      show(new TextDecoder().decode(pt));
+    }catch(err){
+      msg.textContent=err==='nema'?'Šifrirana datoteka '+file+' nije pronađena.':'Pogrešan PIN.';
+      pin.select();
+    }
+  });
 }
-$('solform').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const pin=$('solpin').value.trim();if(!pin)return;
-  $('solmsg').textContent='Otključavanje…';
-  try{
-    const d=await fetch('rjesenje.enc.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject('nema'));
-    const u=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(d.salt),iterations:d.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(d.iv)},key,u(d.ct));
-    showSolution(new TextDecoder().decode(pt));
-  }catch(err){
-    $('solmsg').textContent=err==='nema'?'Šifrirana datoteka rjesenje.enc.json nije pronađena.':'Pogrešan PIN.';
-    $('solpin').select();
-  }
-});
+ocLock('sol','rjesenje.enc.json','Rješenje – OneCompiler (C++)');
+ocLock('sim','simulator.enc.json','Battle simulator – OneCompiler (C++)');
 
 /* Borba */
 const BF=[{n:'Pikachu',max:92,mv:'Quick Attack',d:3,f:'⌊0,65 · 5 · 92,9 / 137,56 · 1 · 1⌋ + 1'},{n:'Charizard',max:147,mv:'Fire Spin',d:19,f:'⌊0,65 · 11 · 174,145 / 81,2 · 1,2 · 1⌋ + 1'}];
@@ -982,21 +1097,350 @@ let bhp=[92,147],bt=0,btimer=null,bend=false;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function bdraw(){[0,1].forEach(i=>{const p=bhp[i]/BF[i].max;$('h'+i).textContent=bhp[i]+' / '+BF[i].max;$('p'+i).style.width=(p*100)+'%';$('p'+i).style.background=p>.5?'#3d9b6a':p>.2?'#d9a62e':'#c4573f'})}
 function blog(t){const d=document.createElement('div');d.textContent=t;$('bLog').prepend(d);while($('bLog').children.length>3)$('bLog').lastChild.remove()}
-function bstep(){
-  if(bend)return;
-  const a=bt,o=1-bt,A=BF[a],fa=$('f'+a),fo=$('f'+o);
-  bhp[o]=Math.max(0,bhp[o]-A.d);
-  fa.classList.add('atk');setTimeout(()=>fa.classList.remove('atk'),rm?0:250);
-  setTimeout(()=>{fo.classList.add('hit');const p=document.createElement('span');p.className='pop';p.textContent='−'+A.d;fo.appendChild(p);setTimeout(()=>p.remove(),1000);setTimeout(()=>fo.classList.remove('hit'),350);bdraw()},rm?0:220);
-  blog(`${A.n} → ${A.mv}: ${A.f} = ${A.d} · ${BF[o].n} ${bhp[o]} HP`);
-  if(bhp[o]===0){bend=true;clearInterval(btimer);btimer=null;$('bPlay').textContent='▶ Pokreni borbu';setTimeout(()=>{fo.classList.add('ko');blog(`${BF[o].n} je poražen! ${A.n} pobjeđuje s ${bhp[a]} HP.`)},rm?0:600)}
-  bt=o;
+let bbusy=false;
+const ctr=el=>{const r=el.getBoundingClientRect(),A=$('arena').getBoundingClientRect();return [r.left-A.left+r.width/2,r.top-A.top+r.height/2]};
+const fx=(cls,css)=>{const e=document.createElement('span');e.className='fx '+cls;if(css)e.style.cssText=css;$('arena').appendChild(e);return e};
+/* Quick Attack: Pikachu juri prema protivniku i vraća se; Fire Spin: vatrene kugle kruže prema Pikachuu i oko njega plane prsten */
+function banim(a,o,hit){
+  const ia=$('f'+a).querySelector('img'),io=$('f'+o).querySelector('img');
+  if(rm){hit();return 0}
+  const [x0,y0]=ctr(ia),[x1,y1]=ctr(io),dx=x1-x0,dy=y1-y0;
+  if(a===0){
+    const go=dx-Math.sign(dx)*io.offsetWidth*.55;
+    ia.animate([{translate:'0 0'},{translate:`${-dx*.06}px 6px`,offset:.18},{translate:`${go}px ${dy*.9}px`,offset:.5},{translate:`${go*.9}px ${dy*.85}px`,offset:.6},{translate:'0 0'}],{duration:700,easing:'cubic-bezier(.5,0,.3,1)'});
+    const len=Math.hypot(dx,dy)*.75,ang=Math.atan2(dy,dx);
+    const t=fx('trail',`left:${x0}px;top:${y0}px;width:${len}px;rotate:${ang}rad`);
+    t.animate([{opacity:0,scale:'0 1'},{opacity:.95,scale:'1 1',offset:.5},{opacity:0,scale:'1 .2'}],{duration:520,delay:90,easing:'ease-out'}).onfinish=()=>t.remove();
+    setTimeout(()=>{const k=fx('spark',`left:${x1-Math.sign(dx)*io.offsetWidth*.3}px;top:${y1}px`);k.animate([{scale:.2,opacity:1},{scale:1.4,opacity:0}],{duration:420,easing:'ease-out'}).onfinish=()=>k.remove();hit()},350);
+    return 720;
+  }
+  ia.animate([{translate:'0 0',scale:1},{translate:'0 -14px',scale:1.06,offset:.4},{translate:'0 0',scale:1}],{duration:500,easing:'ease-out'});
+  for(let k=0;k<3;k++){
+    const f=fx('fire',`left:${x0}px;top:${y0}px`),w=(k-1)*38;
+    const kf=[];for(let j=0;j<=10;j++){const t=j/10,arc=Math.sin(t*Math.PI)*(-70+w),wob=Math.sin(t*Math.PI*3+k)*16;kf.push({translate:`${dx*t}px ${dy*t+arc+wob}px`,rotate:`${t*720+k*120}deg`,scale:.6+t*.7,opacity:j===10?.0:1})}
+    f.animate(kf,{duration:620,delay:120+k*110,easing:'ease-in',fill:'both'}).onfinish=()=>f.remove();
+  }
+  setTimeout(()=>{const r=fx('ring',`left:${x1}px;top:${y1}px`);r.animate([{scale:.3,opacity:1,rotate:'0deg'},{scale:1.25,opacity:0,rotate:'200deg'}],{duration:650,easing:'ease-out'}).onfinish=()=>r.remove();hit()},120+2*110+560);
+  return 1400;
 }
-function breset(){clearInterval(btimer);btimer=null;bhp=[92,147];bt=0;bend=false;$('f0').className='fig l';$('f1').className='fig r';$('bLog').innerHTML='<div>Pritisnite „Pokreni borbu”.</div>';$('bPlay').textContent='▶ Pokreni borbu';bdraw()}
-$('bPlay').onclick=()=>{if(bend)breset();if(btimer){clearInterval(btimer);btimer=null;$('bPlay').textContent='▶ Nastavi';return}bstep();btimer=setInterval(bstep,1100);$('bPlay').textContent='❚❚ Pauza'};
-$('bStep').onclick=()=>{if(btimer){clearInterval(btimer);btimer=null;$('bPlay').textContent='▶ Nastavi'}bstep()};
+function battack(a){
+  if(bend||bbusy)return;
+  const o=1-a,A=BF[a],fo=$('f'+o);
+  bbusy=true;$('f0').classList.remove('ready');$('f1').classList.remove('ready');
+  bhp[o]=Math.max(0,bhp[o]-A.d);
+  const left=bhp[o];
+  const dur=banim(a,o,()=>{fo.classList.add('hit');const p=document.createElement('span');p.className='pop';p.textContent='−'+A.d;fo.appendChild(p);setTimeout(()=>p.remove(),1000);setTimeout(()=>fo.classList.remove('hit'),350);bdraw()});
+  blog(`${A.n} → ${A.mv}: ${A.f} = ${A.d} · ${BF[o].n} ${left} HP`);
+  setTimeout(()=>{bbusy=false;
+    if(bhp[o]===0){bend=true;fo.classList.add('ko');blog(`${BF[o].n} je poražen! ${A.n} pobjeđuje s ${bhp[a]} HP.`)}
+  },rm?0:dur);
+}
+function breset(){bhp=[92,147];bend=false;bbusy=false;$('f0').className='fig l ready';$('f1').className='fig r ready';$('bLog').innerHTML='<div>Kliknite na Pikachua ili Charizarda.</div>';bdraw()}
+$('arena').querySelectorAll('img[data-i]').forEach(im=>{
+  im.addEventListener('click',e=>{e.stopPropagation();battack(+im.dataset.i)});
+  im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();battack(+im.dataset.i)}});
+});
 $('bReset').onclick=breset;
+$('f0').classList.add('ready');$('f1').classList.add('ready');
 bdraw();
+
+/* Borba po svim pravilima (pravila i strategija kao na pvpoke.com) */
+/* Simulator borbe (pravila i AI kao na pvpoke.com) */
+const SB=(()=>{
+const F=Math.fround,BON=F(1.3),STAB=F(1.2),SE=F(1.6);
+/* CP multiplier za level 1, 1.5, 2, … 55 (tablica s pvpoke.com) */
+const CPM=[0.0939999967813491,0.135137430784308,0.166397869586944,0.192650914456886,0.215732470154762,0.236572655026622,0.255720049142837,0.273530381100769,0.290249884128570,0.306057381335773,0.321087598800659,0.335445032295077,0.349212676286697,0.362457748778790,0.375235587358474,0.387592411085168,0.399567276239395,0.411193549517250,0.422500014305114,0.432926413410414,0.443107545375824,0.453059953871985,0.462798386812210,0.472336077786704,0.481684952974319,0.490855810259008,0.499858438968658,0.508701756943992,0.517393946647644,0.525942508771329,0.534354329109191,0.542635762230353,0.550792694091796,0.558830599438087,0.566754519939422,0.574569148039264,0.582278907299041,0.589887911977272,0.597400009632110,0.604823657502073,0.612157285213470,0.619404110566050,0.626567125320434,0.633649181622743,0.640652954578399,0.647580963301656,0.654435634613037,0.661219263506722,0.667934000492096,0.674581899290818,0.681164920330047,0.687684905887771,0.694143652915954,0.700542893277978,0.706884205341339,0.713169102333341,0.719399094581604,0.725575616972598,0.731700003147125,0.734741011137376,0.737769484519958,0.740785574597326,0.743789434432983,0.746781208702482,0.749761044979095,0.752729105305821,0.755685508251190,0.758630366519684,0.761563837528228,0.764486065255226,0.767397165298461,0.770297273971590,0.773186504840850,0.776064945942412,0.778932750225067,0.781790064808426,0.784636974334716,0.787473583646825,0.790300011634826,0.792803950958807,0.795300006866455,0.797803921486970,0.800300002098083,0.802803892322847,0.805299997329711,0.807803863460723,0.810299992561340,0.812803834895026,0.815299987792968,0.817803806620319,0.820299983024597,0.822803778631297,0.825299978256225,0.827803750922782,0.830299973487854,0.832803753381377,0.835300028324127,0.837803755931569,0.840300023555755,0.842803729034748,0.845300018787384];
+const DEX={
+  pikachu:{n:'Pikachu',id:'pikachu',sh:false,t:['electric'],b:[112,96,111],fpool:[{n:'Quick Attack',ty:'normal',d:5,t:2,g:8,p:1},{n:'Thunder Shock',ty:'electric',d:4,t:2,g:9,p:2}],pool:[{n:'Discharge',ty:'electric',d:55,e:40,p:1},{n:'Thunderbolt',ty:'electric',d:90,e:55,p:4},{n:'Thunder',ty:'electric',d:100,e:60,p:3},{n:'Wild Charge',ty:'electric',d:100,e:45,p:5,b:[0,-2]}]},
+  charizard:{n:'Charizard',id:'charizard',sh:true,t:['fire','flying'],b:[223,173,186],fpool:[{n:'Fire Spin',ty:'fire',d:11,t:3,g:10,p:3},{n:'Air Slash',ty:'flying',d:9,t:3,g:9,p:0}],pool:[{n:'Dragon Claw',ty:'dragon',d:80,e:50,p:3},{n:'Fire Blast',ty:'fire',d:140,e:80,p:4},{n:'Flamethrower',ty:'fire',d:90,e:55,p:5}]}
+};
+const NVE=0.625,eff=(ty,t)=>ty==='electric'&&t==='flying'?SE:ty==='flying'&&t==='electric'?NVE:1;
+const MAXLVL=51;
+/* o: {lvl, iv:[napad,obrana,HP], f (brzi napad), c1, c2 (-1 = nema), shields, shadow} */
+function mk(id,o){
+  const D=DEX[id],lvl=o.lvl||30,iv=o.iv||[15,15,15],cpm=CPM[Math.round((lvl-1)*2)];
+  const st=D.b.map((x,k)=>(x+iv[k])*cpm);
+  const c1=o.c1|0,c2=o.c2==null?-1:o.c2,ch=[{...D.pool[c1]}];if(c2>=0&&c2!==c1)ch.push({...D.pool[c2]});
+  const cp=Math.max(Math.floor(Math.floor(st[0]*Math.sqrt(st[1]*st[2]))/10),10);
+  return {id,D,n:D.n,t:D.t,lvl,iv,cpm,cp,atk:st[0],def:st[1],sta:st[2],max:Math.floor(st[2]),shadow:!!o.shadow,sh0:o.shields|0,fast:{...D.fpool[o.f|0]},ch,
+    hp:Math.floor(st[2]),energy:0,cd:0,fs:-1,shields:o.shields|0,bd:0};
+}
+/* poveznica na pvpoke.com (Shadow: oznaka -shadow na kraju) */
+function link(A,B){
+  const p=X=>`${X.id}-${X.lvl}-${X.iv.join('-')}-4-4-0-0${X.shadow?'-shadow':''}`,m=X=>`${X.fast.p}-${X.ch[0].p}-${X.ch[1]?X.ch[1].p:0}`;
+  return `https://pvpoke.com/battle/10000/${p(A)}/${p(B)}/${A.sh0}${B.sh0}/${m(A)}/${m(B)}/`;
+}
+/* stupnjevi obrane (Wild Charge: −2): ×4/(4+n) */
+const bm=s=>s>0?(4+s)/4:4/(4-s);
+const eA=X=>X.shadow?X.atk*1.2:X.atk, eD=X=>X.def*(bm(X.bd)*(X.shadow?0.83333331:1));
+function dmg(X,Y,m){
+  const stab=X.t.includes(m.ty)?STAB:1;
+  let e=eff(m.ty,Y.t[0]);e*=Y.t[1]?eff(m.ty,Y.t[1]):1;
+  return Math.floor(F(m.d*stab)*(eA(X)/eD(Y))*e*0.5*BON)+1;
+}
+const fd=(X,Y)=>dmg(X,Y,X.fast), cd_=(X,Y,k)=>dmg(X,Y,X.ch[k]);
+const deb=m=>!!m.b, buf=(X,m)=>{if(m.b)X.bd=Math.max(-4,Math.min(4,X.bd+m.b[1]))};
+/* napadi poredani po energiji, najbolji napad (DPE) – računa se na početku borbe */
+function prep(X,Y){
+  X.fast.dp=fd(X,Y);X.ch.forEach(m=>{m.dp=dmg(X,Y,m);m.dpe=m.dp/m.e});
+  const a=X.ch.slice().sort((p,q)=>p.e-q.e);X.fastest=a[0];
+  for(let i=1;i<a.length;i++)if(a[i].e===a[0].e&&!deb(a[i])&&(a[i].b||a[i].dp>a[0].dp))a.push(a.shift());
+  X.act=a;let b=a[0];a.forEach(m=>{if(m.dpe-b.dpe>.03)b=m});X.best=b;
+}
+const slot=(X,m)=>X.ch.indexOf(m);
+function wouldShield(X,Y,m){
+  const d=dmg(X,Y,m);m.dp=d;let u=false;const post=Y.hp-d,b0=Y.bd;
+  if(m.b)buf(Y,m);
+  const f=fd(X,Y),fa=Math.ceil((m.e-Math.max(X.energy-m.e,0))/X.fast.g)+1,cyc=(fa*f+1)*Y.shields;
+  if(post<=cyc)u=true;
+  Y.bd=b0;
+  const dpt=f/X.fast.t;
+  X.ch.forEach(c=>{const cd=dmg(X,Y,c);if(cd>=Y.hp/1.4&&dpt>1.5)u=true;if(cd>=Y.hp-cyc)u=true});
+  return u;
+}
+/* hoće li branitelj Y iskoristiti štit protiv napada m (X napada) */
+function useShield(X,Y,m){
+  let u=true;const w=wouldShield(X,Y,m);
+  if(Y.best&&Y.best.b&&Y.best.b[1]<0){
+    if(X.shields>0)u=w;
+    else{const k=Math.ceil((Y.best.e-Y.energy)/Y.fast.g),tn=k*Y.fast.t,cyc=k*Y.fast.dp+Y.best.dp;
+      let ta=Math.ceil((X.act[0].e-X.energy)/X.fast.g)*X.fast.t;if(X.atk>Y.atk)ta--;
+      if(tn>=ta&&X.hp<=cyc)u=w}
+  }
+  return u;
+}
+function ttl(X,Y,yc){
+  const ofd=fd(Y,X),oft=Y.fast.t,og=Y.fast.g,ft=X.fast.t,wins=X.atk>=Y.atk,om=Y.act;let T=1e9;
+  const q=[yc!==0?{e:Y.energy+og,h:X.hp-ofd,t:yc,s:X.shields}:{e:Y.energy,h:X.hp,t:0,s:X.shields}];
+  while(q.length){
+    const c=q.shift();
+    if(c.h>ofd&&c.t>ft+(wins?0:1))continue;
+    if(c.s!==0){if(c.e>=Y.fastest.e)q.unshift({e:c.e-Y.fastest.e,h:c.h-1,t:c.t+1,s:c.s-1})}
+    else for(const mv of om){if(c.e>=mv.e){const d=dmg(Y,X,mv);if(d>=c.h){T=Math.min(c.t,T);if(X.atk>Y.atk&&oft%ft===0)T++;break}q.unshift({e:c.e-mv.e,h:c.h-d,t:c.t+1,s:c.s})}}
+    if(c.h-ofd<=0){T=Math.min(c.t+oft,T);break}
+    q.unshift({e:c.e+og,h:c.h-ofd,t:c.t+oft,s:c.s});
+  }
+  return T;
+}
+const ndeb=mv=>mv.filter(deb).length;
+function plan(X,Y){
+  const A=X.act,n=A.length,f=fd(X,Y),ft=X.fast.t,g=X.fast.g,Q=[{e:X.energy,h:Y.hp,t:0,s:Y.shields,mv:[]}];let cnt=0;
+  const ins=(s,le)=>{let i=0;while(i<Q.length&&(le?Q[i].t<=s.t:Q[i].t<s.t))i++;Q.splice(i,0,s)};
+  while(Q.length){
+    if(cnt>=500)return null;cnt++;
+    const c=Q.shift();
+    if(c.h<=0)return c.mv;
+    for(let k=0;k<n;k++){
+      const M=A[k],e=M.e,d=dmg(X,Y,M),ready=c.e>=e?0:Math.ceil((e-c.e)/g)*ft;
+      const fm=Math.ceil(c.h/f);ins({e:c.e+g*fm,h:0,t:c.t+fm*ft,s:c.s,mv:c.mv},true);
+      const s={mv:c.mv.concat([M]),s:c.s>0?c.s-1:0};
+      if(ready===0){
+        s.e=c.e-e;s.h=c.s>0?c.h-1:c.h-d;s.t=c.t+1;
+        let ok=true,i=0;
+        while(i<Q.length&&Q[i].t===s.t){
+          if(Q[i].h===s.h){
+            if(Q[i].e===s.e&&ndeb(Q[i].mv)>ndeb(s.mv)){Q.splice(i,1);continue}
+            ok=false;
+          }
+          i++;
+        }
+        if(ok)ins(s,true);
+      }else{
+        const k2=ready/ft;s.e=c.e-e+g*k2;s.h=c.s>0?c.h-f*k2-1:c.h-d-f*k2;s.t=c.t+ready+1;ins(s,false);
+      }
+    }
+  }
+  return null;
+}
+function decide(X,Y,yc){
+  const A=X.act,n=A.length;
+  if(X.energy<X.fastest.e)return -1;
+  const f=fd(X,Y),ft=X.fast.t,oft=Y.fast.t,wins=X.atk>=Y.atk,ofP=Y.fast.dp,fP=X.fast.dp;
+  let T=ttl(X,Y,yc);
+  if(X.hp<=ofP*2&&oft===1)T--;
+  if(X.hp<=ofP&&yc>0&&oft>1){T=yc;if(Y.hp>fP)T--}
+  if(X.hp<=ofP&&yc===0&&oft<=ft+1){if(Y.hp>fP)T--}
+  if(T<ft||(T===ft&&!wins)||(T===ft&&X.hp<=ofP)){
+    let best=-1,prev=-1;
+    for(let k=n-1;k>=0;k--)if(X.energy>=A[k].e){const d=dmg(X,Y,A[k]);
+      if(d>prev){best=slot(X,A[k]);prev=d}
+      if(X.energy>=A[k].e*2&&X.atk>Y.atk&&d*2>prev){best=slot(X,A[k]);prev=d*2}}
+    return best;
+  }
+  if(Y.shields===0)for(const M of A)if(X.energy>=M.e&&Y.hp<=dmg(X,Y,M)&&!deb(M)&&Y.hp>fP)return slot(X,M);
+  const B=X.best,cyc=dmg(X,Y,B)+f*Math.ceil(B.e/X.fast.g);
+  let thr=2;if(deb(B)&&B.e>X.fastest.e&&B.dpe/X.fastest.dpe<2)thr=1.1;
+  if(Y.hp/cyc>thr){
+    let sel=B;if(n>1)for(const M of A)if(deb(B)&&!deb(M)&&sel.dpe/M.dpe<2)sel=M;
+    if(X.energy<sel.e)return -1;
+    if(deb(sel)&&X.energy<X.energy+Math.floor((100-X.energy)/X.fast.g)*X.fast.g)return -1;
+    return slot(X,sel);
+  }
+  const mv=plan(X,Y);if(!mv||!mv.length)return -1;
+  mv.sort((a,b)=>dmg(X,Y,b)-dmg(X,Y,a));
+  let M=mv[0];const a0=A[0];
+  if(Y.shields>0&&n>1&&a0.e<=M.e&&a0.dpe>M.dpe&&!deb(a0))M=a0;
+  if(Y.shields===0&&n>1&&deb(M)&&M.e>50&&X.hp/X.max>.5&&M.dp/Y.hp<.8)M=a0;
+  if(n>1&&a0.e===M.e&&a0.dpe>M.dpe&&!deb(a0))M=a0;
+  if(n>1&&a0.e-10<=M.e&&a0.dpe>M.dpe&&deb(M)&&!deb(a0))M=a0;
+  if(Y.shields===0&&n>1&&deb(M))for(let i=1;i<n;i++)if(A[i].dpe>M.dpe&&!deb(A[i]))M=A[i];
+  if(Y.shields>0&&n>1)for(let i=1;i<n;i++)if(deb(a0)&&!deb(A[i])&&Y.hp-a0.dp>10&&A[i].e-a0.e<=10&&A[i].dpe/a0.dpe>0.7)M=A[i];
+  if(deb(M)&&X.shields===0&&X.energy<100&&Y.best&&Y.energy>=Y.best.e&&!wouldShield(Y,X,Y.best))return -1;
+  if(deb(M)){const tE=Math.floor(100/M.e)*M.e;
+    if(X.energy<tE){const d=dmg(X,Y,M);if((Y.hp>d||Y.shields!==0)&&(X.hp>Y.fast.dp*2||Y.fast.t-X.fast.t>1))return -1}}
+  return X.energy>=M.e?slot(X,M):-1;
+}
+/* nova borba: vraća stanje; step(st) odigra jedan potez (0,5 s) i vrati događaje */
+function start(A,B){[A,B].forEach(P=>{P.hp=P.max;P.energy=0;P.cd=0;P.fs=-1;P.shields=P.sh0;P.bd=0});prep(A,B);prep(B,A);return {P:[A,B],turn:0,clt:false,first:A.atk>=B.atk?0:1,done:false}}
+function step(st){
+  const P=st.P,ev=[],turn=++st.turn;
+  P.forEach(X=>{if(X.cd>0)X.cd--});
+  const ch=[-2,-2];
+  for(let i=0;i<2;i++)if(P[i].cd===0&&!st.clt)ch[i]=decide(P[i],P[1-i],P[1-i].cd);
+  for(let i=0;i<2;i++){if(ch[i]>=0)P[i].cd=1;else if(ch[i]===-1){P[i].fs=turn;P[i].cd=P[i].fast.t}}
+  let cht=false;
+  for(let k=0;k<2;k++){const i=(st.first+k)%2,X=P[i],Y=P[1-i];
+    if(ch[i]>=0&&(X.hp>0||P[0].atk===P[1].atk)){
+      const m=X.ch[ch[i]],d=dmg(X,Y,m);m.dp=d;X.energy-=m.e;let s=false;
+      if(Y.shields>0&&useShield(X,Y,m)){Y.shields--;Y.hp-=1;s=true}else Y.hp-=d;
+      buf(X,m);
+      cht=true;ev.push({a:i,k:'c',mv:m.n,d:s?1:d,full:d,shield:s,buf:m.b?m.b[1]:0});
+    }}
+  const fbc=[P[0].hp<=0,P[1].hp<=0];
+  for(let i=0;i<2;i++){const X=P[i],Y=P[1-i];
+    if(X.fs>=0&&(turn-X.fs>=X.fast.t-1||(st.clt&&X.fs<turn))){X.fs=-1;
+      if(Y.hp>0&&!fbc[i]){const d=fd(X,Y);X.fast.dp=d;Y.hp-=d;X.energy=Math.min(100,X.energy+X.fast.g);ev.push({a:i,k:'f',mv:X.fast.n,d})}}}
+  if(cht){P[0].cd=1;P[1].cd=1}
+  st.clt=cht;
+  if(P[0].hp<=0||P[1].hp<=0){st.done=true;P.forEach(X=>X.hp=Math.max(0,X.hp))}
+  return ev;
+}
+return {DEX,mk,dmg,start,step,fd,cd:cd_,link,eA,eD,buf,bm,MAXLVL};
+})();
+let zP=null,zst=null,zauto=null,zbusy=false,zend=false;
+const zfx=(cls,css)=>{const e=document.createElement('span');e.className='fx '+cls;if(css)e.style.cssText=css;$('zar').appendChild(e);return e};
+const zctr=el=>{const r=el.getBoundingClientRect(),A=$('zar').getBoundingClientRect();return [r.left-A.left+r.width/2,r.top-A.top+r.height/2]};
+const zcol={electric:'#ffd23a',dragon:'#8f6bff',fire:'#ff7a1a',normal:'#ffffff'};
+function zlog(t){const L=$('zLog'),d=document.createElement('div');d.textContent=t;L.prepend(d);while(L.children.length>300)L.lastChild.remove();L.scrollTop=0}
+function zdraw(){[0,1].forEach(i=>{const X=zP[i],p=X.hp/X.max;
+  $('zh'+i).textContent=X.hp+' / '+X.max;$('zp'+i).style.width=(p*100)+'%';$('zp'+i).style.background=p>.5?'#3d9b6a':p>.2?'#d9a62e':'#c4573f';
+  $('ze'+i).style.width=X.energy+'%';$('zq'+i).textContent='⚡ '+X.energy;$('zw'+i).textContent=(X.shields?'🛡️ štitova: '+X.shields:'bez štita')+(X.shadow?' · Shadow':'')+(X.bd?` · obrana ${String(X.bd).replace('-','−')}`:'');
+  $('zc'+i).querySelectorAll('button').forEach((b,k)=>{const e=X.ch[k].e,f=Math.min(100,X.energy/e*100);b.style.setProperty('--f',f+'%');b.classList.toggle('full',f>=100);b.disabled=zend||!!zauto||X.energy<e;b.title=f>=100?'Spremno!':`Energija ${Math.min(X.energy,e)} / ${e}`})})}
+function zhit(o,txt){const fo=$('zf'+o);fo.classList.add('hit');const p=document.createElement('span');p.className='pop';p.textContent=txt;fo.appendChild(p);setTimeout(()=>p.remove(),1000);setTimeout(()=>fo.classList.remove('hit'),350);zdraw()}
+/* animacije: brzi napad kao na 3. slajdu, napunjeni napad kao kugla u boji tipa, štit kao mjehur */
+function zanim(a,ev,sp,hit){
+  const o=1-a,ia=$('zf'+a).querySelector('img'),io=$('zf'+o).querySelector('img');
+  if(rm){hit();return 0}
+  const [x0,y0]=zctr(ia),[x1,y1]=zctr(io),dx=x1-x0,dy=y1-y0;
+  if(ev.k==='c'){
+    const m=zP[a].ch.find(c=>c.n===ev.mv),c=zcol[m.ty];
+    ia.animate([{scale:1},{scale:1.15,offset:.3},{scale:1}],{duration:600*sp});
+    const b=zfx('orb',`left:${x0}px;top:${y0}px;--oc:${c}`);
+    b.animate([{translate:'0 0',scale:.4},{translate:`${dx*.5}px ${dy*.5-60}px`,scale:1.3,offset:.5},{translate:`${dx}px ${dy}px`,scale:1.6}],{duration:650*sp,easing:'ease-in',fill:'both'}).onfinish=()=>b.remove();
+    setTimeout(()=>{
+      if(ev.shield){const s=zfx('shld',`left:${x1}px;top:${y1}px`);s.animate([{scale:.4,opacity:0},{scale:1,opacity:1,offset:.3},{scale:1.1,opacity:1,offset:.7},{scale:1.4,opacity:0}],{duration:900*sp}).onfinish=()=>s.remove()}
+      else{const r=zfx('ring',`left:${x1}px;top:${y1}px;border-color:${c};box-shadow:0 0 24px ${c},inset 0 0 24px ${c}`);r.animate([{scale:.3,opacity:1},{scale:1.4,opacity:0}],{duration:650*sp,easing:'ease-out'}).onfinish=()=>r.remove()}
+      hit()},620*sp);
+    return 1300*sp;
+  }
+  const ft=zP[a].fast.ty;
+  if(ft==='electric'||ft==='flying'){
+    const c=ft==='electric'?zcol.electric:'#cfe8ff';
+    for(let k=0;k<2;k++){const b=zfx('orb',`left:${x0}px;top:${y0}px;--oc:${c};width:34px;height:34px;margin:-17px 0 0 -17px`);
+      b.animate([{translate:'0 0',scale:.5},{translate:`${dx}px ${dy+(k?20:-20)}px`,scale:1.1}],{duration:420*sp,delay:k*120*sp,easing:'ease-in',fill:'both'}).onfinish=()=>b.remove()}
+    setTimeout(()=>{const k=zfx('spark',`left:${x1}px;top:${y1}px`);k.animate([{scale:.2,opacity:1},{scale:1.3,opacity:0}],{duration:380*sp}).onfinish=()=>k.remove();hit()},520*sp);
+    return 760*sp;
+  }
+  if(ft==='normal'){
+    const go=dx-Math.sign(dx)*io.offsetWidth*.55;
+    ia.animate([{translate:'0 0'},{translate:`${go}px ${dy*.9}px`,offset:.5},{translate:'0 0'}],{duration:700*sp,easing:'cubic-bezier(.5,0,.3,1)'});
+    const t=zfx('trail',`left:${x0}px;top:${y0}px;width:${Math.hypot(dx,dy)*.75}px;rotate:${Math.atan2(dy,dx)}rad`);
+    t.animate([{opacity:0,scale:'0 1'},{opacity:.95,scale:'1 1',offset:.5},{opacity:0,scale:'1 .2'}],{duration:520*sp,easing:'ease-out'}).onfinish=()=>t.remove();
+    setTimeout(()=>{const k=zfx('spark',`left:${x1-Math.sign(dx)*io.offsetWidth*.3}px;top:${y1}px`);k.animate([{scale:.2,opacity:1},{scale:1.4,opacity:0}],{duration:420*sp}).onfinish=()=>k.remove();hit()},350*sp);
+    return 720*sp;
+  }
+  for(let k=0;k<3;k++){
+    const f=zfx('fire',`left:${x0}px;top:${y0}px`),w=(k-1)*38,kf=[];
+    for(let j=0;j<=10;j++){const t=j/10;kf.push({translate:`${dx*t}px ${dy*t+Math.sin(t*Math.PI)*(-70+w)}px`,rotate:`${t*720}deg`,scale:.6+t*.7,opacity:j===10?0:1})}
+    f.animate(kf,{duration:620*sp,delay:(120+k*110)*sp,easing:'ease-in',fill:'both'}).onfinish=()=>f.remove();
+  }
+  setTimeout(hit,(120+2*110+560)*sp);
+  return 1400*sp;
+}
+function zapply(a,ev,sp){const o=1-a;return zanim(a,ev,sp,()=>zhit(o,ev.shield?'🛡 −1':'−'+ev.d))}
+function zko(){[0,1].forEach(i=>{if(zP[i].hp<=0)$('zf'+i).classList.add('ko')});const w=zP.findIndex(X=>X.hp>0);
+  zend=true;$('zGo').disabled=false;zlog(w<0?'Oba pokemona su poražena.':`${zP[w].n} pobjeđuje s ${zP[w].hp} HP!`);zdraw()}
+function zsetup(){
+  $('zask').hidden=true;clearTimeout(zauto);zauto=null;zbusy=false;zend=false;
+  const cl=(v,a,b,st)=>{v=Math.round((+v||0)/st)*st;return Math.min(b,Math.max(a,v))};
+  const o=i=>{const lv=$('zl'+i),iv=['zia','zid','zis'].map(k=>$(k+i));lv.value=cl(lv.value,1,51,.5);iv.forEach(e=>e.value=cl(e.value,0,15,1));
+    [...$('zk'+i).options].forEach(op=>op.disabled=op.value===$('zm'+i).value);if($('zk'+i).value===$('zm'+i).value)$('zk'+i).value='-1';
+    return {lvl:+lv.value,iv:iv.map(e=>+e.value),f:+$('zf_'+i).value,c1:+$('zm'+i).value,c2:+$('zk'+i).value,shields:+$('zs'+i).value,shadow:$('zx'+i).checked}};
+  zP=[SB.mk('pikachu',o(0)),SB.mk('charizard',o(1))];zst=SB.start(zP[0],zP[1]);
+  const fx2=v=>v.toFixed(2).replace('.',',');
+  zP.forEach((X,i)=>{$('zb'+i).textContent=X.D.b.join(' / ');$('zcm'+i).textContent=X.cpm.toFixed(4).replace('.',',');
+    $('zat'+i).textContent=X.shadow?`${fx2(X.atk)} × 1,2 = ${fx2(SB.eA(X))}`:fx2(X.atk);
+    $('zde'+i).textContent=X.shadow?`${fx2(X.def)} × 0,833 = ${fx2(SB.eD(X))}`:fx2(X.def);
+    $('zhp'+i).textContent=`⌊${fx2(X.sta)}⌋ = ${X.max}`;$('zcp'+i).textContent=X.cp});
+  const L=SB.link(zP[0],zP[1]);
+  $('zLink').href=L;$('zLink').textContent=L;
+  [0,1].forEach(i=>{const X=zP[i];$('zn'+i).textContent=X.n;$('zf'+i).querySelector('img').alt=`${X.n} – klik za brzi napad ${X.fast.n}`;$('zf'+i).className='fig '+(i?'r':'l')+' ready'+(X.shadow?' zshd':'');
+    $('zc'+i).innerHTML='';X.ch.forEach((m,k)=>{const b=document.createElement('button');b.type='button';b.className='t-'+m.ty;b.textContent=`${m.n} (${m.e})`;b.onclick=e=>{e.stopPropagation();zcharged(i,k)};$('zc'+i).appendChild(b)})});
+  $('zTurn').textContent='Potez 0 · 0,0 s';$('zLog').innerHTML='<div>👆 Klik na pokemona = brzi napad, gumb ispod njega = napunjeni napad.</div>';$('zGo').disabled=false;zdraw();
+}
+function zfree(a){return !(zend||zbusy||zauto||zP[a].hp<=0)}
+function zfast(a){
+  if(!zfree(a))return;const X=zP[a],Y=zP[1-a],d=SB.fd(X,Y);
+  zbusy=true;$('zf0').classList.remove('ready');$('zf1').classList.remove('ready');
+  Y.hp=Math.max(0,Y.hp-d);X.energy=Math.min(100,X.energy+X.fast.g);
+  zlog(`${X.n} → ${X.fast.n}: −${d} HP, +${X.fast.g} ⚡`);
+  const dur=zapply(a,{k:'f',d},1);zdraw();
+  setTimeout(()=>{zbusy=false;if(Y.hp<=0)zko();zdraw()},dur);
+}
+function zcharged(a,k){
+  if(!zfree(a))return;const X=zP[a],Y=zP[1-a],m=X.ch[k];if(X.energy<m.e)return;
+  zbusy=true;$('zf0').classList.remove('ready');$('zf1').classList.remove('ready');
+  const d=SB.dmg(X,Y,m);X.energy-=m.e;SB.buf(X,m);zdraw();
+  const go=sh=>{
+    $('zask').hidden=true;
+    if(sh){Y.shields--;Y.hp=Math.max(0,Y.hp-1)}else Y.hp=Math.max(0,Y.hp-d);
+    zlog(sh?`${X.n} → ${m.n} (−${m.e} ⚡): štit, −1 umjesto −${d} HP`:`${X.n} → ${m.n} (−${m.e} ⚡): −${d} HP`);
+    if(m.b)zlog(`${X.n}: obrana pada na ${String(X.bd).replace('-','−')} (svaki stupanj ×4/(4+n)).`);
+    const dur=zapply(a,{k:'c',mv:m.n,d:sh?1:d,shield:sh},1);zdraw();
+    setTimeout(()=>{zbusy=false;if(Y.hp<=0)zko();zdraw()},dur);
+  };
+  if(Y.shields>0){
+    $('zaskT').textContent=`${X.n} izvodi ${m.n} (−${d} HP). ${Y.n}: iskoristiti štit? (preostalo: ${Y.shields})`;
+    $('zYes').onclick=e=>{e.stopPropagation();go(true)};$('zNo').onclick=e=>{e.stopPropagation();go(false)};
+    $('zask').hidden=false;$('zYes').focus();
+  }else go(false);
+}
+/* istovremena borba: svaki potez (0,5 s) oba pokemona odlučuju u isto vrijeme */
+function ztick(){
+  const ev=SB.step(zst),t=zst.turn;
+  $('zTurn').textContent=`Potez ${t} · ${(t/2).toFixed(1).replace('.',',')} s`;
+  let wait=rm?120:500;
+  ev.forEach(e=>{const X=zP[e.a],Y=zP[1-e.a];
+    if(e.k==='c'){wait=rm?400:1500;zlog((e.shield?`${t}. potez: ${X.n} → ${e.mv}: štit, −1 umjesto −${e.full}`:`${t}. potez: ${X.n} → ${e.mv}: −${e.d} HP`)+(e.buf?` · obrana ${X.n} pada na ${String(X.bd).replace('-','−')}`:''))}
+    else zlog(`${t}. potez: ${X.n} → ${e.mv}: −${e.d} HP, +${X.fast.g} ⚡`);
+    zapply(e.a,e,e.k==='c'?.9:.45)});
+  zdraw();
+  if(zst.done){zauto=setTimeout(()=>{zauto=null;zko();zlog(`Trajanje: ${t} poteza (${(t/2).toFixed(1).replace('.',',')} s).`)},rm?0:900);return}
+  zauto=setTimeout(ztick,wait);
+}
+$('zGo').onclick=()=>{zsetup();$('zf0').classList.remove('ready');$('zf1').classList.remove('ready');$('zGo').disabled=true;zlog('Oba pokemona odlučuju u istom potezu.');zdraw();zauto=setTimeout(ztick,300)};
+$('zReset').onclick=zsetup;
+[0,1].forEach(i=>{const P=SB.DEX[i?'charizard':'pikachu'].pool;
+  $('zf_'+i).innerHTML=SB.DEX[i?'charizard':'pikachu'].fpool.map((m,k)=>`<option value="${k}">${m.n} ${m.d}/+${m.g}</option>`).join('');
+  $('zm'+i).innerHTML=P.map((m,k)=>`<option value="${k}"${m.b?' title="nakon napada obrana pada za 2 stupnja"':''}>${m.n} ${m.d}/${m.e}${m.b?' ↓O':''}</option>`).join('');
+  $('zk'+i).innerHTML='<option value="-1">— nema</option>'+P.map((m,k)=>`<option value="${k}"${m.b?' title="nakon napada obrana pada za 2 stupnja"':''}>${m.n} ${m.d}/${m.e}${m.b?' ↓O':''}</option>`).join('');});
+document.querySelectorAll('.zset input,.zset select').forEach(e=>e.addEventListener('change',zsetup));
+$('zar').querySelectorAll('img[data-i]').forEach(im=>{
+  im.addEventListener('click',e=>{e.stopPropagation();zfast(+im.dataset.i)});
+  im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();zfast(+im.dataset.i)}});
+});
+zsetup();
+
 
 /* QR */
 const DEF='https://zdamijan.github.io/pokemon-go/web/kviz/';
