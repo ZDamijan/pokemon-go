@@ -1,4 +1,4 @@
-// Šifrira privatno/rjesenje.cpp u web/prezentacija/rjesenje.enc.json (AES-256-GCM, ključ iz PIN-a preko PBKDF2-SHA256).
+// Šifrira privatno/pokemongo-rjesenje.cpp u web/prezentacija/rjesenje.enc.json (AES-256-GCM, ključ iz PIN-a preko PBKDF2-SHA256).
 // Pokretanje iz korijena repozitorija:  node alati/sifriraj.mjs
 // Druga datoteka ili mapa:              node alati/sifriraj.mjs privatno/Battle-Simulator web/prezentacija/simulator.enc.json
 // (mapa se šifrira kao JSON {files:[{name,content}]}, main.cpp prvi, zatim ostale .cpp/.h datoteke)
@@ -7,7 +7,7 @@ import { webcrypto as crypto } from 'node:crypto';
 import { readFileSync, writeFileSync, statSync, readdirSync } from 'node:fs';
 import readline from 'node:readline';
 
-const SRC = process.argv[2] || 'privatno/rjesenje.cpp';
+const SRC = process.argv[2] || 'privatno/pokemongo-rjesenje.cpp';
 const OUT = process.argv[3] || 'web/prezentacija/rjesenje.enc.json';
 function plaintext() {
   if (!statSync(SRC).isDirectory()) return readFileSync(SRC, 'utf8');
